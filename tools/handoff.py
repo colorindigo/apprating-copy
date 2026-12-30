@@ -3,7 +3,8 @@
 Запуск:  python3 -I tools/handoff.py [--off E05,E08] [--status черновик|согласовано] [--zip]
 
 --off      правки, выключенные в панели копии (в md не попадают)
---status   пометка в шапке: «черновик» до согласования, «согласовано» — когда отдаём
+--status   пометка в шапке: «черновик» — все правки со всеми вариантами; любая другая («к внедрению», «согласовано») — пакет
+           для Полины: из вариантов одного места идёт только тот, что стоит в копии по умолчанию (VARIANTS в tools/edits.py)
 --zip      рядом положить apprating-edits-<дата>.zip: EDITS.md и файлы-образцы из списка FILES
 
 Для каждой правки: название, где и почему (из комментария в файле), что поменять (CSS как есть) и где
@@ -12,6 +13,7 @@ site/edits/_where.js в браузере на копии; если правил�
 правил без комментариев), сборка останавливается.
 """
 import argparse
+import ast
 import datetime
 import glob
 import json
@@ -63,6 +65,9 @@ FILES = [
     ("E16", "edits/phone3d/vpn.js", "кнопка VPN на первом скриншоте: кольцо подключения, заливка экрана, свет под кнопкой, выключение; svg, библиотек не нужно"),
     ("E16", "edits/phone3d/phone.glb", "модель телефона: рамка с кнопками и стекло"),
     ("E16", "edits/phone3d/metal.js", "материал корпуса: серый титан с фиолетовым тоном, блики вдоль боков, антенны, кнопки, разъём"),
+    ("E22", "edits/E22-hero-split.js", "метка data-ar-hero на <html>: телефоны целиком, справа от текста"),
+    ("E35", "edits/icons/veil.svg", "иконка Veil в примере вместо пустого квадрата"),
+    ("E35", "edits/icons/tunnel.svg", "иконка Tunnel в примере вместо пустого квадрата"),
     ("E22", "edits/phone3d/floor.js", "тень телефонов на полу: шейдер, направление света, наклон пола"),
     ("E24", "edits/E24-phones-pose.js", "метка data-ar-phones на <html>: какая из двух поз телефонов показана"),
     ("E25", "edits/E25-section-names-menu.js", "новые подписи разделов, якоря, меню шапки, подсветка текущего раздела"),
@@ -92,7 +97,19 @@ FILES = [
     ("E21", "edits/icons/you.svg", "иконка Your app вместо /mock/apps/you.webp"),
     ("E19", "edits/E19-hero-waves.js", "волны из логотипа: контуры пяти холмов знака, рост и подъём волны, спад тона, полоски по гребням (набор пусков RUNS), вход и остановка вне экрана"),
 ]
-VARIANTS = []   # варианты одного места: в согласованный пакет идёт только один
+# варианты одного места — из tools/edits.py: в пакет идёт только тот, что стоит в копии по умолчанию
+VARIANTS = ast.literal_eval(re.search(r"^VARIANTS = (\[.*?^\])", open(os.path.join(HERE, "edits.py"), encoding="utf-8").read(), re.S | re.M).group(1))
+# файлы, которые с выбранным вариантом не нужны
+SKIP = {"E28": ["edits/E19-hero-waves.js"],
+        "E31": ["edits/icons/case-ads.svg", "edits/icons/case-rating.svg", "edits/icons/case-launch.svg"]}
+# что меняет выбранный вариант в соседних правках: (выбран, правка) → строка в пакете
+PICKED = {
+    ("E28", "E19"): "Фон — вспышка (E28), поэтому отсюда нужно только одно: убрать .ar-puddle и .ar-floor-fade. Волны, холст и градиент не делать.",
+    ("E28", "E22"): "Фон — вспышка (E28): ровный --color-violet-100 и размытую нижнюю границу отсюда не брать, фон белый.",
+    ("E28", "E23"): "Фон — вспышка (E28): кольцо у флагов белое, а не --color-violet-100.",
+    ("E31", "E26"): "Иконки — «Плитки» (E31): отсюда нужны сетка карточки, место иконки и заголовки в две строки. Маску, цвет #9865E8 и файлы case-*.svg не брать.",
+    ("E24", "E16"): "Поза телефонов — из E24, в исходнике она одна, переключать нечего.",
+}
 
 
 def main():
@@ -102,9 +119,15 @@ def main():
     ap.add_argument("--zip", action="store_true")
     a = ap.parse_args()
     off = {x.strip() for x in a.off.split(",") if x.strip()}
-    both = [v for v in VARIANTS if v not in off]
-    if a.status != "черновик" and len(both) > 1:
-        raise SystemExit("Фон первого экрана не выбран: в пакете вариантов " + str(len(both)) + ", а идёт один. Убрать лишние через --off: " + ", ".join(both))
+    pack = a.status != "черновик"
+    picks = {g["default"] for g in VARIANTS} if pack else set()
+    if pack:
+        off |= {i for g in VARIANTS for i, _ in g["items"] if i and i != g["default"]}
+    skip = {p for i in picks for p in SKIP.get(i, [])}
+    files = [(e, p, d) for e, p, d in FILES if e not in off and p not in skip]
+    lost = [p for _, p, _ in files if not os.path.exists(os.path.join(ROOT, "site", p))]
+    if lost:
+        raise SystemExit("Нет файлов из списка FILES: " + ", ".join(lost))
 
     where_path = os.path.join(EDITS, "_where.json")
     where = json.load(open(where_path, encoding="utf-8"))
@@ -143,7 +166,7 @@ def main():
                   f"без `!important`):\n\n```css\n{clean}\n```\n" if clean else
                   "**Что поменять:** только текст, стили не трогать.\n")
         parts.append(
-            f"## {eid} · {title}\n\n{body}\n\n"
+            f"## {eid} · {title}\n\n" + "".join(f"> **С выбранным вариантом.** {t}\n\n" for (v, e), t in PICKED.items() if e == eid and v in picks) + f"{body}\n\n"
             f"**Где встречается** (узлов в разметке, которую отдаёт сервер):\n\n{table}\n\n"
             + change)
 
@@ -157,15 +180,18 @@ def main():
         f"/legal/terms). Если правку на других страницах пока не хочется, её можно ограничить главной.\n\n"
         f"Копия для примерки: папка `apprating-copy`, запуск `python3 -I tools/serve.py 4187`, затем "
         f"http://localhost:4187/. Копия живая: страница прода со скриптами сайта, недостающее докачивается с прода. "
-        f"В левом нижнем углу — панель «Правки»: каждая включается и выключается, клавиша E — все сразу.\n\n"
+        f"В браузере, без запуска: https://colorindigo.github.io/apprating-copy/. "
+        f"Клавиша E показывает, как было до правок, и обратно. В кнопке «Настройки» слева внизу — варианты некоторых мест.\n\n"
         f"Классы ниже — из исходника как есть, их можно найти поиском по проекту. `[data-lm-page=\"home\"]` в копии "
         f"ограничивает правку главной; в «Что поменять» он уже снят.\n\n"
-        f"Тексты сайта не переписывались. Где правка меняет написание или убирает подпись, это сказано в самой правке.\n\n"
+        f"Тексты сайта не переписывались, кроме названий разделов и меню (E25); новый текст один — абзац о команде (E43). Где правка меняет написание или убирает подпись, это сказано в самой правке.\n\n"
         f"Кривые анимаций — пара владельца: появление `cubic-bezier(0.72, 0, 0, 1)`, уход `cubic-bezier(1, 0, 0.28, 1)`; "
         f"в проекте — две переменные, а не числа в каждом правиле.\n\n"
+        + (("**Варианты.** У пяти мест в копии есть варианты; в исходник идёт тот, что стоит по умолчанию, остальных в этом файле нет:\n\n"
+            + "".join("- {} — «{}» ({})\n".format(g["name"], dict(g["items"])[g["default"]], g["default"]) for g in VARIANTS) + "\n") if pack else "")
         + ((f"**Файлы из копии** — правкам ниже нужно не только CSS (пути от `apprating-copy/site/`, они же в архиве):\n\n"
-            + "".join(f"- {e} · `{p}` — {d}\n" for e, p, d in FILES if e not in off) + "\n")
-           if any(e not in off for e, _, _ in FILES) else ""))
+            + "".join(f"- {e} · `{p}` — {d}\n" for e, p, d in files) + "\n")
+           if files else ""))
     notes_path = os.path.join(ROOT, "notes.md")
     notes = "\n" + open(notes_path, encoding="utf-8").read() if os.path.exists(notes_path) else ""
     out = os.path.join(ROOT, "EDITS.md")
@@ -177,9 +203,8 @@ def main():
         z = os.path.join(ROOT, f"apprating-edits-{datetime.date.today():%Y-%m-%d}.zip")
         with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
             zf.write(out, "EDITS.md")
-            for e, p, _ in FILES:
-                if e not in off:
-                    zf.write(os.path.join(ROOT, "site", p), p)
+            for p in dict.fromkeys(p for _, p, _ in files):
+                zf.write(os.path.join(ROOT, "site", p), p)
         print(z)
 
 

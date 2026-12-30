@@ -24,7 +24,7 @@ violet-500 и тёмно-синий navy-500. Решения владельца,
   политикой CSP (GTM, Facebook, LinkedIn, Метрика с копии не грузятся).
 - `tools/edits.py` — подключить правки к страницам и собрать кнопку «Настройки». Варианты одного места — `VARIANTS`.
 - `tools/handoff.py` — собрать `EDITS.md` (и с `--zip` архив для Полины):
-  `python3 -I tools/handoff.py --status согласовано --zip`. Если правки новее счёта `_where.json`, сборка останавливается.
+  `python3 -I tools/handoff.py --status "к внедрению" --zip` — из вариантов идёт только тот, что стоит по умолчанию. Если правки новее счёта `_where.json`, сборка останавливается.
 - `site/edits/phone3d/` — сцена двух 3D-телефонов первого экрана (E16): `scene.js`, вёрстка экранов `screens.js`, модель, металл и three.js в `vendor/`. Модель
   собрана из `phone.glb` владельца (Spline): `node tools/phone_glb.mjs "<путь>/phone.glb" site/edits/phone3d/phone.glb`.
 - `tools/pages.py` — статичная версия для GitHub Pages, смотреть в браузере без запуска: https://colorindigo.github.io/apprating-copy/.
