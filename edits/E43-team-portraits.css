@@ -1,0 +1,51 @@
+/* E43 · Our managers: портреты вместо квадратов, подписи плашками на фото, текст о команде, живое зерно
+   Владелец 24.12: «дописать текст о команде и что пообщаться сейчас можно вот с кем»; «фотки выше, не квадратами, подписи внутри с плашками построчно, как
+   мы делали для презы Винка с фоткой»; «фотки найду новые… по ховеру они оживают, есть дыхание… прям минимум»; «а пока накинь на эти анимационный шум».
+   Где: главная, раздел Team.
+   Было: слева только заголовок и кнопки; фото квадратом, имя и роль под ним.
+   Стало:
+   • под заголовком абзац о команде — стиль описаний других разделов. Текст наш, черновой, на согласование;
+   • фото 3 : 4: новые портреты владельца на одном светло-сиреневом фоне (25.12: «замени фотки пока на эти, шум оставь»), 802 × 1086,
+     файлы brand/apprating/team/veronica-portrait.webp и christina-portrait.webp;
+   • имя и роль — внизу слева, одной белой фигурой в две ступени: у каждой строки своя ширина, строки склеены, скруглены все углы, и внутренний на стыке
+     тоже, 10 px (30.12: «склей должности с именами, но склейка скруглённая, как в Инсте, со всех углов, и текст должности мельче»; до этого были две
+     отдельные плашки). Имя 16 px, роль 13 px; на телефоне 13 и 11, скругление 8. Контур считает скрипт по ширине строк; почти равные строки (разница
+     до 6 px) выравниваются в одну плашку. Без скрипта — обычная скруглённая плашка;
+   • на фото живое зерно: сила 10 %, зерно в один пиксель экрана, 12 смен в секунду, плашки чистые (25.12: «ноиз очень ядрёный», «всего 10%», «и мельче»; было 46 % и вдвое крупнее);
+   • под курсором фото едва «дышит»: масштаб до 1.4 % от нижнего края, вдох и выдох 4.4 с. На телефоне и при «меньше движения» стоит.
+   • место под ролик: когда он есть, под курсором вместо «дыхания» играет ролик (дыхание и моргание), курсор ушёл — плавно возвращается фото.
+   Фото временные («пока на эти»), ролики владелец сделает сам (25.12). Ролики вписываются в CLIPS в начале скрипта.
+   В исходнике: раздел support, классы .ar-team*. Абзац, зерно и дыхание — edits/E43-team-portraits.js. */
+[data-lm-page="home"] main .arT__text { margin: 20px 0 0; max-width: 46ch; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.5; letter-spacing: -.005em; }
+@media (min-width: 1024px) { .arT__l { display: block; } }
+[data-lm-page="home"] main .ar-team-card { position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 32px; }
+[data-lm-page="home"] main .ar-team-card .ar-team-photo { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 50%; border-radius: 0; corner-shape: round; transform-origin: 50% 100%; }
+[data-lm-page="home"] main .ar-team-card figcaption { position: absolute; z-index: 2; left: 18px; bottom: 18px; display: flex; flex-direction: column; align-items: flex-start; background: var(--color-white-000); border-radius: 10px; }
+[data-lm-page="home"] main .ar-team-card :is(.ar-team-name, .ar-team-role) {
+  margin: 0; background: none; color: var(--color-navy-500); font-family: var(--font-sans), sans-serif; letter-spacing: 0; white-space: nowrap;
+}
+[data-lm-page="home"] main .ar-team-card .ar-team-name { padding: 7px 12px 3px; font-size: 16px; line-height: 22px; font-weight: 700; }
+[data-lm-page="home"] main .ar-team-card .ar-team-role { padding: 2px 12px 8px; font-size: 13px; line-height: 18px; font-weight: 500; }
+/* ролик поверх фото: те же рамка и кадрирование, что у фото */
+[data-lm-page="home"] main .ar-team-card .arT__clip { opacity: 0; pointer-events: none; transition: opacity .3s cubic-bezier(1, 0, .28, 1); }
+[data-lm-page="home"] main .ar-team-card .arT__clip.is-on { opacity: 1; transition-timing-function: cubic-bezier(.72, 0, 0, 1); }
+/* зерно: плитку рисует скрипт, слой больше карточки и прыгает по ней */
+.arT__grain { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; mix-blend-mode: overlay; }
+.arT__grain i { position: absolute; inset: -128px; background-size: 256px 256px; image-rendering: pixelated; animation: arT-grain 1s steps(1) infinite paused; }
+.arT__grain.is-live i { animation-play-state: running; }
+@keyframes arT-grain {
+  0% { transform: translate(0, 0); } 8.33% { transform: translate(-61px, 37px); } 16.67% { transform: translate(43px, -89px); } 25% { transform: translate(-107px, -23px); }
+  33.33% { transform: translate(71px, 101px); } 41.67% { transform: translate(-29px, -113px); } 50% { transform: translate(113px, 17px); } 58.33% { transform: translate(-83px, 79px); }
+  66.67% { transform: translate(19px, -47px); } 75% { transform: translate(-119px, 59px); } 83.33% { transform: translate(89px, -71px); } 91.67% { transform: translate(-37px, 109px); }
+}
+@media (max-width: 639px) {
+  [data-lm-page="home"] main .ar-team-card { border-radius: 18px; }
+  [data-lm-page="home"] main .ar-team-card figcaption { left: 10px; bottom: 10px; border-radius: 8px; }
+  [data-lm-page="home"] main .ar-team-card .ar-team-name { padding: 5px 9px 2px; font-size: 13px; line-height: 18px; }
+  [data-lm-page="home"] main .ar-team-card .ar-team-role { padding: 1px 9px 6px; font-size: 11px; line-height: 14px; }
+}
+@supports (corner-shape: squircle) {   /* как все карточки, E07: Firefox и Safari сквиркла не знают, у них обычная дуга 32 и 18 */
+  [data-lm-page="home"] main .ar-team-card { border-radius: 59px; corner-shape: squircle; }
+  @media (max-width: 639px) { [data-lm-page="home"] main .ar-team-card { border-radius: 33px; } }
+}
+@media (prefers-reduced-motion: reduce) { .arT__grain i { animation: none; } }

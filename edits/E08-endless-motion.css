@@ -1,0 +1,19 @@
+/* E08 · Бесконечное движение: плашки вокруг телефона и чипы стран больше не покачиваются (каталог: motion-for-show)
+   Где: главная —
+   • первый экран: плашка «Average rating 4.6» справа и две бледные плашки-«призрака» за телефоном;
+   • «Get a new rating in any geo»: 28 чипов стран и «and 122 more» (только на экранах от 1024 px);
+   • «How we get it done», пример «New campaign»: зелёная точка у «Campaign running».
+   Было:
+   • плашки первого экрана бесконечно покачиваются вверх-вниз (ar-float, 7, 8 и 9 с, со сдвигом фазы);
+   • чипы стран плавают вверх-вниз по кругу (country-float, 6 с, бесконечно);
+   • от точки у «Campaign running» бесконечно расходится кольцо (lab-pulse, 1.6 с).
+   Стало: стоят на своих местах, плашки — с прежним наклоном; точка «Campaign running» горит ровно. Лента уведомлений стран слева от телефона («Norway — now»)
+   остаётся: она показывает, как приходят оценки, и движется по делу.
+   Решение владельца на rankforge (E08 там): чипы стран стоят, движутся только под мышью (здесь — E11).
+   В исходнике: правила animation у .ar-stage .ar-float-l, .ar-float-r, .ar-ghost-l, .ar-ghost-r лежат под
+   prefers-reduced-motion: no-preference — убрать; у .country-chip снять animation в @media (min-width: 1024px); у
+   .lab-pulse снять animation. */
+[data-lm-page="home"] .ar-stage .ar-float,
+[data-lm-page="home"] .ar-stage .ar-ghost,
+[data-lm-page="home"] main .country-chip,
+[data-lm-page="home"] main .lab-pulse { animation: none !important; }

@@ -1,0 +1,16 @@
+/* E35 · Примеры интерфейса: флаг и иконки приложений вместо пустых квадратов
+   Где: главная — «How we get it done» (слайды «New campaign» и «Rating request») и «Your app’s first impression?».
+   Было: у «United States» в списке — серый квадрат; у «Enjoying Your app?» — лиловый, хотя это то же приложение, что в соседнем
+   слайде, с иконкой; у приложений Veil и Tunnel — пустые голубой и персиковый квадраты, цветов которых на сайте больше нет.
+   «Utilities · Free» не помещалось в строку: точка повисала в конце, Free уходило вниз.
+   Стало: флаг США из набора сайта (/apprating-copy/flags/US.svg); иконка «Your app» — та же, что везде (правка E21); у Veil и Tunnel — простые
+   иконки в цветах сайта: складки ткани и арки тоннеля. «Utilities · Free» — в одну строку: поле рамки 32 → 24 px, промежутки в
+   строке приложения 12 → 8 px; уже 1280 px два приложения стоят друг под другом.
+   В исходнике: вместо пустых span — edits/icons/you.svg, veil.svg, tunnel.svg (44 px) и /flags/US.svg (16 px). */
+[data-lm-page="home"] main .ar-rail-card span.bg-border-strong.h-4.w-4 { background: url(../flags/US.svg) left center / cover no-repeat !important; border-radius: 4px !important; }
+[data-lm-page="home"] main .ar-rail-card .rounded-panel span.h-11.w-11 { background: url(icons/you.svg) center / cover !important; }
+[data-lm-page="home"] main .ar-frame-in .grid > div:nth-child(1) span.h-11.w-11 { background: url(icons/veil.svg) center / cover !important; }
+[data-lm-page="home"] main .ar-frame-in .grid > div:nth-child(2) span.h-11.w-11 { background: url(icons/tunnel.svg) center / cover !important; }
+[data-lm-page="home"] main .ar-frame-in .flex.items-center.gap-3 { gap: 8px; }
+@media (min-width: 640px) { [data-lm-page="home"] main .ar-frame-in { padding: 24px; } }
+@media (min-width: 1024px) and (max-width: 1279px) { [data-lm-page="home"] main .ar-frame-in figure > .grid { grid-template-columns: minmax(0, 1fr); } }

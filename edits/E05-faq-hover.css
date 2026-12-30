@@ -1,0 +1,65 @@
+/* E05 · Вопросы: линия под каждым вопросом, при наведении остальные гаснут, плюс поворачивается в минус
+   Где: главная, раздел «Questions asked before a first campaign», шесть вопросов справа.
+   Было: линии между вопросами (navy 12 %), под последним линии нет. При наведении ничего не меняется. Плюс и минус
+   фиолетовые, это два знака шрифта: «+» мгновенно подменяется на «–». Ответ раскрывается за 0.3 с, а закрывается сразу.
+   Стало — как решил владелец на rankforge 16.12.2026 («верхнюю убрать и нижнюю добавить линию, а при ховере активную
+   оставлять яркой, а остальные заглушать», «сильнее затенять при ховере остальные, плюсы белые, и анимацию превращения
+   креста в минус и обратно переделать, топорная», «чтоб она выезжала с изингами слева направо», «а обратно не заезжала,
+   а гасла»). Там фон тёмный и всё белое; здесь фон светлый, и тот же приём сделан цветом вопроса — navy:
+   • под каждым вопросом своя линия, и под последним тоже;
+   • плюс — в цвет вопроса, а не фиолетовый;
+   • вопрос под мышью остаётся ярким, по бледной линии под ним слева направо выезжает линия цвета вопроса, 0.5 с; мышь
+     ушла — линия не едет обратно, а гаснет на месте за 0.3 с;
+   • остальные вопросы, их номера, плюсы и раскрытые ответы гаснут до --border-strong (navy 26 %): гаснут за 0.45 с,
+     возвращаются за 0.7 с;
+   • плюс → минус: знак из двух полосок 12 × 1.5. При раскрытии обе поворачиваются по часовой стрелке и сходятся в одну:
+     горизонтальная — на пол-оборота, вертикальная — на четверть. При закрытии — тем же путём обратно. 0.5 с;
+   • ответ раскрывается и закрывается вместе со знаком: те же 0.5 с и та же кривая;
+   • кривые: вперёд cubic-bezier(0.72, 0, 0, 1), назад cubic-bezier(1, 0, 0.28, 1);
+   • наведение — только для мыши (hover: hover); при prefers-reduced-motion всё меняется сразу.
+   В исходнике: у details.faq-item снять last:border-b-0; в глобальных стилях .faq-summary::after (вместо знака «+» /
+   «–» две полоски) и .faq-item::details-content (длительность и кривая); новое правило наведения рядом с .faq-item.
+   Вторая полоска в копии — h3::after внутри вопроса, потому что ::before у вопроса занят номером; в исходнике её можно
+   сделать отдельным span. */
+[data-lm-page="home"] main .faq-item { position: relative; border-bottom-width: 1px !important; }
+[data-lm-page="home"] main .faq-item::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: left; opacity: 0; pointer-events: none;
+}
+
+[data-lm-page="home"] main .faq-summary { position: relative; padding-right: 48px; }
+[data-lm-page="home"] main .faq-summary::after,
+[data-lm-page="home"] main .faq-item[open] > .faq-summary::after,
+[data-lm-page="home"] main .faq-summary > h3::after {
+  content: "" !important; position: absolute; right: 6px; top: calc(50% - 0.75px);
+  width: 12px; height: 1.5px; border-radius: 1px; background: currentColor; color: inherit;
+}
+[data-lm-page="home"] main .faq-summary > h3::after { transform: rotate(90deg); }
+[data-lm-page="home"] main .faq-summary::after { transform: rotate(0deg); }
+[data-lm-page="home"] main .faq-item[open] > .faq-summary > h3::after,
+[data-lm-page="home"] main .faq-item[open] > .faq-summary::after { transform: rotate(180deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-lm-page="home"] main .faq-item::after { transition: opacity 0.3s cubic-bezier(1, 0, 0.28, 1), transform 0s 0.3s; }  /* длина сбрасывается, когда линия уже погасла */
+  [data-lm-page="home"] main .faq-item:hover::after { transition: opacity 0.15s linear, transform 0.5s cubic-bezier(0.72, 0, 0, 1); }
+  [data-lm-page="home"] main .faq-summary, [data-lm-page="home"] main .faq-summary::before,
+  [data-lm-page="home"] main .faq-body { transition: color 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+  [data-lm-page="home"] main .faq-summary > h3::after,
+  [data-lm-page="home"] main .faq-summary::after { transition: transform 0.5s cubic-bezier(1, 0, 0.28, 1); }
+  [data-lm-page="home"] main .faq-item::details-content {
+    interpolate-size: allow-keywords;
+    transition: height 0.5s cubic-bezier(1, 0, 0.28, 1), content-visibility 0.5s allow-discrete;
+  }
+  [data-lm-page="home"] main .faq-item[open] > .faq-summary > h3::after,
+  [data-lm-page="home"] main .faq-item[open] > .faq-summary::after,
+  [data-lm-page="home"] main .faq-item[open]::details-content { transition-timing-function: cubic-bezier(0.72, 0, 0, 1); }
+}
+@media (hover: hover) {
+  [data-lm-page="home"] main .faq-item:hover::after { transform: scaleX(1); opacity: 1; }
+  [data-lm-page="home"] main :has(> .faq-item:hover) > .faq-item:not(:hover) > .faq-summary,
+  [data-lm-page="home"] main :has(> .faq-item:hover) > .faq-item:not(:hover) > .faq-summary::before,
+  [data-lm-page="home"] main :has(> .faq-item:hover) > .faq-item:not(:hover) > .faq-body {
+    color: var(--border-strong) !important;   /* !important: E09 ставит ответам свой тон */
+    transition: color 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}

@@ -1,0 +1,11 @@
+/* E45 · Impact: панель со сравнением двух приложений — без обводки, с мягкой тенью
+   Владелец 30.12: «тут не в обводке, а с тенью», «размытой».
+   Где: главная, раздел Impact («Your app’s first impression?»), панель справа: «Nobody stops to think» и «People stop and compare».
+   Было: белая панель в сиреневой обводке 12 px (подложка .ar-frame, --color-violet-100), тени нет.
+   Стало: обводки нет — подложка белая, размер и место панели и её содержимого прежние. Край держит одна широкая тень в тон --ar-shadow:
+   вниз 48 px, размытие 160 px, 19 %; на телефоне 30 и 100. Сдвиг — 0.3 размытия, как в образце владельца от 24.12.
+   Исключение из E04 (карточки без тени) — по слову владельца, только эта панель.
+   В исходнике: у .ar-frame фон --color-white-000 вместо --color-violet-100 и box-shadow.
+   30.12, к скриншоту панели: «тень чуть слабее» — было 26 %, стало 19 %. */
+[data-lm-page="home"] main .ar-frame { background: var(--color-white-000); box-shadow: 0 48px 160px color-mix(in srgb, var(--ar-shadow) 19%, transparent); }
+@media (max-width: 767px) { [data-lm-page="home"] main .ar-frame { box-shadow: 0 30px 100px color-mix(in srgb, var(--ar-shadow) 19%, transparent); } }

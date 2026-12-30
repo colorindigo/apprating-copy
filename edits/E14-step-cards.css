@@ -1,0 +1,78 @@
+/* E14 · «We bring people who install your app»: пять шагов — карточки с номером, стрелкой и контурной иконкой
+   Владелец 24.12, к скриншоту пяти шагов-стрелок, с двумя образцами: «тут что-то типа такого, и иконка и цифра», «вот так даже».
+   Образец — раздел «Secure transaction flow»: бледные карточки в ряд.
+   Где: главная, раздел «We bring people who install your app and rate it», пять шагов под описанием.
+   Было: пять контуров-стрелок, крупный фиолетовый номер с косой чертой «01/», под ним шаг.
+   Стало:
+   • карточка без обводки, скругление 24 — суперэллипс, 10 px между карточками. Заливка темнеет от шага к шагу: первая почти белая
+     (фиолетовый 3 %), пятая — 15 %, поровну между ними. Доля шага уже есть в разметке: --tone от 0 до 100 %;
+   • карточки проявляются по очереди слева направо, когда верх ряда доходит до 85 % высоты окна: из прозрачности и снизу вверх на 72 px,
+     0.9 с, шаг 0.1 с, кривая владельца cubic-bezier(0.72, 0, 0, 1). Ушли под нижний край окна — в следующий раз проявятся снова.
+     Не анимируется: карточки, видимые до прокрутки; при «уменьшить движение»; при печати;
+   • сверху маленький номер «01.» и стрелка к следующему шагу, у последнего — галочка: дело сделано; оба 40 % от цвета текста;
+   • контурная иконка 52 px одного цвета: поиск приложения, установка, приложение на экране, звезда, график вверх;
+   • название шага держит место двух строк, поэтому пояснения стоят на одной линии;
+   • наведение мышью: карточка растёт до 103 % за 0.26 с, цвет не меняется, тени нет; иконка, пока курсор на карточке, показывает свой шаг:
+     лупа делает круг, и в ней появляется приложение · стрелка падает в лоток, сверху приходит новая · приложение раскрывается на весь экран
+     и сворачивается · линия звезды убегает по контуру и рисуется заново · график рисуется заново. Одно движение 1–1.4 с, пауза 0.8 с, повтор; курсор ушёл —
+     иконка доигрывает и встаёт на место. Владелец 30.12: «убираем ховер яркий, делаем просто небольшое увеличение и внутри анимацию иконки во время
+     ховера, и всё»; про четвёртую: «закрашивать не нужно, просто со строком делать». На телефоне и при «уменьшить движение» наведения нет;
+   • там же, под мышью, стрелка в углу карточки уезжает вправо, а слева на её место приезжает новая, как в кнопках (E03): 0.5 с туда, курсор ушёл —
+     обратный ход 0.42 с, те же кривые. У последнего шага галочка стирается и рисуется заново, 0.9 с (владелец 30.12: «хочется, чтобы стрелки
+     вправо уезжали и приезжали, как в кнопках», «и галочка перерисовывалась»);
+   • планшет 640–1023: три карточки и две под ними; телефон: лента вбок, как на проде.
+   Слова — как на проде, косая черта после номера убрана.
+   В исходнике: у .ar-flow-step убрать оба svg .ar-flow-shape, --tone оставить; номер — «01.» вместо «01/»; иконки — edits/icons/step-*.svg,
+   стрелка — edits/icons/step-next.svg, галочка — edits/icons/step-done.svg. Под мышью иконки, стрелки и галочка — те же рисунки живым SVG внутри карточки.
+   В копии черту убирает, проявление и движение иконок ведёт E14-step-cards.js. */
+[data-lm-page="home"] main .ar-flow { gap: 10px; }
+[data-lm-page="home"] main .ar-flow > .ar-flow-step {
+  --ink: var(--color-navy-500); --soft: color-mix(in srgb, var(--color-navy-500) 40%, transparent); --note: color-mix(in srgb, var(--color-navy-500) 62%, transparent);
+  gap: 0; min-height: 356px; padding: 26px 24px 28px; border-radius: 24px; color: var(--ink);
+  background-color: color-mix(in srgb, color-mix(in srgb, var(--color-violet-500) 15%, #fff) var(--tone), color-mix(in srgb, var(--color-violet-500) 3%, #fff));
+  transition: scale .26s cubic-bezier(.3, .15, .7, .85);
+}
+@supports (corner-shape: squircle) { [data-lm-page="home"] main .ar-flow > .ar-flow-step { border-radius: 44px; corner-shape: squircle; } }
+[data-lm-page="home"] main .ar-flow-step > .ar-flow-shape { display: none; }
+[data-lm-page="home"] main .ar-flow-step > .ar-flow-num { order: -1; margin: 0; font-size: 18px; line-height: 20px; font-weight: 600; letter-spacing: 0; color: var(--soft); }
+[data-lm-page="home"] main .ar-flow-step > .ar-flow-num::after { content: "."; }
+/* иконка и стрелка — маской; где есть мышь, на месте маски стоит тот же рисунок живым SVG (.arFlow__i) */
+[data-lm-page="home"] main .ar-flow-step::before { content: ""; flex: none; width: 52px; height: 52px; margin: 48px 0 44px -2px; background: var(--ink); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+[data-lm-page="home"] main .ar-flow-step.arFlow-live::before { content: none; }
+[data-lm-page="home"] main .ar-flow-step > .arFlow__i { flex: none; display: block; width: 52px; height: 52px; margin: 48px 0 44px -2px; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+[data-lm-page="home"] main .ar-flow-step::after { content: ""; position: absolute; top: 27px; right: 24px; width: 18px; height: 18px; background: var(--soft); -webkit-mask: url(icons/step-next.svg) center / contain no-repeat; mask: url(icons/step-next.svg) center / contain no-repeat; }
+/* стрелка и галочка живым SVG: окно 22 × 18 с мягкими краями, в нём две стрелки, вторая ждёт слева */
+[data-lm-page="home"] main .ar-flow-step.arFlow-live::after { content: none; }
+[data-lm-page="home"] main .ar-flow-step > .arFlow__m { position: absolute; top: 27px; right: 22px; display: block; width: 22px; height: 18px; overflow: hidden; fill: none; stroke: var(--soft); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; -webkit-mask: linear-gradient(90deg, transparent, #000 3px calc(100% - 3px), transparent); mask: linear-gradient(90deg, transparent, #000 3px calc(100% - 3px), transparent); }
+.arFlow__m > g { transition: transform .42s cubic-bezier(1, 0, 0.28, 1); }
+.ar-flow-step:hover > .arFlow__m > g { transform: translateX(24px); transition: transform .5s cubic-bezier(0.72, 0, 0, 1); }
+[data-lm-page="home"] main .ar-flow-step:last-child::after { -webkit-mask-image: url(icons/step-done.svg); mask-image: url(icons/step-done.svg); }
+[data-lm-page="home"] main .ar-flow-step:nth-child(1) { --icon: url(icons/step-find.svg); }
+[data-lm-page="home"] main .ar-flow-step:nth-child(2) { --icon: url(icons/step-install.svg); }
+[data-lm-page="home"] main .ar-flow-step:nth-child(3) { --icon: url(icons/step-open.svg); }
+[data-lm-page="home"] main .ar-flow-step:nth-child(4) { --icon: url(icons/step-rate.svg); }
+[data-lm-page="home"] main .ar-flow-step:nth-child(5) { --icon: url(icons/step-grow.svg); }
+[data-lm-page="home"] main .ar-flow-step > .ar-flow-title { min-height: 46px; color: var(--ink); text-wrap: balance; }
+[data-lm-page="home"] main .ar-flow-step > .ar-flow-note { margin-top: 12px; color: var(--note); text-wrap: balance; }
+@media (hover: hover) and (pointer: fine) and (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+  [data-lm-page="home"] main .ar-flow > .ar-flow-step:hover { scale: 1.03; }
+}
+/* проявление: arFlow — ряд ещё под нижним краем окна, is-in — пора проявляться */
+[data-lm-page="home"] main .ar-flow.arFlow > .ar-flow-step { opacity: 0; transform: translate3d(0, 72px, 0); transition: none; }
+[data-lm-page="home"] main .ar-flow.arFlow.is-in > .ar-flow-step {
+  opacity: 1; transform: none;
+  transition: opacity .9s cubic-bezier(.72, 0, 0, 1) var(--d), transform .9s cubic-bezier(.72, 0, 0, 1) var(--d), scale .26s cubic-bezier(.3, .15, .7, .85);
+}
+[data-lm-page="home"] main .ar-flow-step:nth-child(1) { --d: 0s; }
+[data-lm-page="home"] main .ar-flow-step:nth-child(2) { --d: .1s; }
+[data-lm-page="home"] main .ar-flow-step:nth-child(3) { --d: .2s; }
+[data-lm-page="home"] main .ar-flow-step:nth-child(4) { --d: .3s; }
+[data-lm-page="home"] main .ar-flow-step:nth-child(5) { --d: .4s; }
+@media print { [data-lm-page="home"] main .ar-flow.arFlow > .ar-flow-step { opacity: 1; transform: none; } }
+@media (min-width: 640px) and (max-width: 1023px) {
+  [data-lm-page="home"] main .ar-flow { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  [data-lm-page="home"] main .ar-flow > .ar-flow-step { grid-column: span 2; min-height: 320px; }
+  [data-lm-page="home"] main .ar-flow > .ar-flow-step:nth-child(n + 4) { grid-column: span 3; min-height: 0; }
+  [data-lm-page="home"] main .ar-flow-step:nth-child(n + 4) > .ar-flow-title { min-height: 0; }
+}
+@media (max-width: 639px) { [data-lm-page="home"] main .ar-flow > .ar-flow-step { min-height: 316px; } }

@@ -1,0 +1,48 @@
+/* E46 · «Your app deserves 5 stars»: пять плашек в один ряд, на разной высоте
+   Владелец 30.12: «тут логично сделать 5 блоков и в один ряд»; «и иконки стремные и блоки», «мне не нравится», «скучно»;
+   «давай без звезд и так их дофига просто плашки как-то в 5 в ряд можно чуть рассинхронить вверх-вниз на разных высотах»;
+   «фотки тоже не нужно туда»; «иконки стандартные строковые лучше во всех блоках и крупные»; «плашки не нужно так делать разноцветными»;
+   «не таких крупных, а может так толще и на фон» — образец: презентация Appbooster, слайд 61; «форма вертикальные норм, оставляем»;
+   «прорезать, где мелкие иконки, вместо них белую звезду, а внутрь поставить 01, 02 и т. д.».
+   Где: главная, раздел Why us.
+   Было: шесть карточек сеткой 3 × 2, первая фиолетовая, иконки 20 px в белых квадратах.
+   Стало: пять высоких плашек в один ряд, все одного светлого тона, каждая стоит на своей высоте. При прокрутке они едут вверх и вниз
+   с разной скоростью и обгоняют друг друга; остановилась прокрутка — остановились и они.
+   На месте маленькой иконки в плашке вырезана белая звезда 84 px, в ней номер пункта, от 01 до 05: пять пунктов — пять звёзд из заголовка.
+   Звезда растёт и доворачивается от прокрутки. Иконка пункта (Lucide: badge-check, house, headset, chart-line, award) осталась в фоне:
+   белая, 340 px, линия 1.6 в сетке 24, обрезана правым и нижним краем; тоже прорисовывается от прокрутки.
+   Снят один пункт из шести — «Any app category»: про типы приложений рассказывает соседний раздел Use cases. Текст остальных дословный.
+   Уже 1180 px ряд листается вбок.
+   Под курсором плашка за 0.26 с растёт до 103 %, без тени и смены цвета (владелец 30.12: «тут просто размер, без тени и смены цвета»;
+   до этого пробовали фиолетовую плашку, потом белую с тенью). Вместе с ней линия фоновой иконки становится толще в 1.5 раза, 1.6 → 2.4 в сетке 24
+   («может при ховере просто жирность делаем больше в 1.5 раза у строка иконки?»; до этого пробовали прорисовку линии — «что-то не очень»). Только для мыши. При «меньше движения» всё стоит на месте.
+   С этой правкой E33 (заголовки шести карточек) в прод не нужна.
+   В исходнике: раздел с якорем why-us, вместо сетки .ar-swipe — список из пяти пунктов; разметка и ход — в edits/E46-why-us-plates.js. */
+.arW-old { display: none !important; }
+.arW { list-style: none; margin: 0; padding: 0 0 92px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.arW__p { min-width: 0; display: grid; }
+.arW__c {
+  position: relative; min-width: 0; min-height: 402px; display: flex; flex-direction: column; padding: 28px 16px 28px 20px; overflow: hidden; border-radius: 32px;
+  background: var(--color-lavender-100);
+}
+@supports (corner-shape: squircle) { .arW__c { border-radius: 59px; corner-shape: squircle; } }
+@media (hover: hover) and (pointer: fine) { .arW.is-live .arW__c { will-change: transform; } }
+.arW.is-live .arW__p { will-change: transform; }
+.arW__s { position: relative; display: block; width: 84px; margin: -4px 0 0 -2px; }   /* белая звезда вырезана в плашке, внутри номер пункта */
+.arW__s svg { display: block; width: 100%; height: auto; overflow: visible; }
+.arW__s path { fill: var(--color-white-000); }
+.arW__s text { font-weight: 700; font-size: 25px; letter-spacing: 0; fill: var(--color-navy-500); }
+.arW__b { display: block; fill: none; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.arW__b { position: absolute; left: 30%; bottom: -68px; width: 340px; height: 340px; stroke: var(--color-white-000); }   /* та же иконка в фоне; уходит за правый и нижний край мимо углов, чтобы белая линия не выедала форму плашки */
+.arW li:nth-child(3) .arW__b { bottom: -22px; }   /* наушник целиком над нижним краем */
+.arW li:nth-child(5) .arW__b { left: 34%; bottom: -84px; }   /* и толстой линией под курсором лента не выглядывает снизу и не съедает угол */
+[data-lm-page="home"] main .arW .ar-tile-title { position: relative; margin: 76px 0 0; max-width: none; font-size: 21px; line-height: 24px; color: var(--color-navy-500); }
+[data-lm-page="home"] main .arW :is(li:nth-child(2), li:nth-child(5)) .ar-tile-title { max-width: 7em; }   /* две строки, как у соседей */
+[data-lm-page="home"] main .arW .ar-tile-body { position: relative; margin: 10px 0 0; font-size: 14px; line-height: 20px; color: var(--ar-body-light); }
+@media (max-width: 1179px) {
+  .arW { --side: 24px; display: flex; margin: -32px calc(-1 * var(--side)) 0; padding: 32px var(--side) 78px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--side); scrollbar-width: none; }
+  .arW::-webkit-scrollbar { display: none; }
+  .arW__p { flex: 0 0 236px; scroll-snap-align: start; }
+  [data-lm-page="home"] main .arW .ar-tile-body { font-size: 15px; line-height: 21px; }
+}
+@media (min-width: 640px) and (max-width: 1179px) { .arW { --side: 40px; } .arW li:nth-child(3) .arW__b { left: 36%; } }

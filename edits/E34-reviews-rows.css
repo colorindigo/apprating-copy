@@ -1,0 +1,80 @@
+/* E34 · Отзывы: два бегущих ряда карточек, края растворяются
+   Владелец 29.12.2026, к скриншоту «What customers say»: «отзывы вот так делаем и скорость анимации тоже». Образец: https://templatoria.com/
+   Где: главная, раздел Reviews «What the rating moved for them».
+   Было: тёмная плашка со скруглением, в ней три карточки трёх цветов. В каждой — цитата крупно и та же цитата мелко целиком.
+   Стало, числа — с образца:
+   • плашки нет. Заголовок по центру, под ним два ряда белых карточек во всю ширину окна на бледно-лиловом фоне; сверху и снизу фон сходит в
+     белый, без линии между разделами;
+   • верхний ряд едет влево, нижний — вправо, ровно, 30 px в секунду. Под мышью не останавливаются — так в образце;
+   • карточка: высота 200, поля 24, скругление 32, между карточками и рядами 24. Ширина 440, а не 330: наши отзывы длиннее;
+   • края рядов растворяются: 0 → 100 % на первых и последних 30 % ширины окна.
+   Отзывов три, а не девятнадцать, поэтому ряды разные: верхний — что клиенты сказали, нижний — что у них изменилось. Слова те же, что
+   были в карточках. Цитата целиком стоит один раз; то, что было вынесено крупно, выделено в ней фиолетовым. Полоски рейтинга в карточках нет: рейтинг
+   показан в Results.
+   30.12: «а могут отзывы в плашках так же заезжать, как заголовок, сбоку, по такой же траектории?» Ряды собираются от прокрутки, как буквы заголовка (E10):
+   • ход: начало — середина ряда на нижнем крае окна, конец — середина ряда в середине окна; прокрутка назад разбирает ряд обратно;
+   • карточки едут справа и снизу по той же кубической дуге: каждая следующая отстаёт от соседней, поэтому край ряда загнут вниз, как хвост заголовка.
+     Дуга длиной в экран — на ней сразу три карточки, каждая наклонена по ходу и выпрямляется, когда встаёт в ряд. Без блюра и прозрачности;
+   • прямого среза, как у букв, нет: он рубил карточки посреди экрана. Они выезжают из-за нижнего и правого края окна;
+   • ряды идут друг за другом, как две строки заголовка. Бег рядов не останавливается; ряд собрался — остаётся только он.
+   Телефон (до 767 px) — как в образце: карточки столбиком, без движения, итог клиента — в той же карточке.
+   При «уменьшить движение» и при печати ряды стоят, по три карточки.
+   В исходнике: .ar-fan-panel без фона, полей и скругления; .ar-fan заменить двумя рядами, набор карточек повторён четыре раза, у повторов
+   aria-hidden; заезд — по прокрутке, ряд целиком стоит в разметке. На копии ряды собирает E34-reviews-rows.js, а прежние карточки остаются в разметке для читалок. */
+@property --arQ { syntax: "<number>"; inherits: true; initial-value: 440; }
+[data-lm-page="home"] main .ar-fan-section {
+  --arQg: color-mix(in srgb, var(--color-violet-100) 52%, var(--color-white-000));
+  background: linear-gradient(transparent, var(--arQg) 26%, var(--arQg) 80%, transparent);
+}
+[data-lm-page="home"] main .ar-fan-panel:has(.arQ) { background: none; padding: 0; border-radius: 0 !important; overflow: visible; }
+[data-lm-page="home"] main .ar-fan-panel:has(.arQ) .ar-fan-eyebrow { color: var(--color-violet-500); }
+[data-lm-page="home"] main .ar-fan-panel:has(.arQ) .ar-fan-title { color: var(--color-navy-500); }
+/* прежние карточки — только для читалок */
+[data-lm-page="home"] main .ar-fan-panel:has(.arQ) > .ar-fan { position: absolute; width: 1px; height: 1px; min-height: 0; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+
+.arQ { --arQ: 440; --arQs: 24; display: grid; grid-template-columns: minmax(0, 1fr); text-align: left; gap: calc(var(--arQs) * 1px); width: 100vw; margin: 72px 0 0 calc(50% - 50vw); }
+.arQ__row { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); }
+/* сдвиг — ровно один набор из трёх карточек, время — путь на скорость 30 px/с */
+.arQ__run { --way: calc(3 * (var(--arQ) + var(--arQs))); display: flex; width: max-content; margin: 0; padding: 0; animation: arQ calc(var(--way) / 30 * 1s) linear infinite; }
+.arQ__row:nth-child(1) .arQ__run { animation-delay: calc(var(--way) / 30 * -.2s); }
+.arQ__row:nth-child(2) .arQ__run { animation-direction: reverse; animation-delay: calc(var(--way) / 30 * -.36s); }
+@keyframes arQ { to { transform: translate3d(calc(var(--way) * -1px), 0, 0); } }
+
+/* пока ряды заезжают, края растворяет вся рамка: карточки на дуге висят ниже своего ряда */
+.arQ.is-in { padding-bottom: 60vh; margin-bottom: -60vh; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); }
+.arQ.is-in .arQ__row { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.arQ.is-in .arQ__card { will-change: transform; }
+.arQ__row.is-out .arQ__run { visibility: hidden; }
+.arQ__card { box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; flex: none; width: calc(var(--arQ) * 1px); min-height: 200px;
+  margin-right: calc(var(--arQs) * 1px); padding: 24px; border-radius: 32px; background: var(--color-white-000); color: var(--color-navy-500); font-size: 15px; line-height: 24px; }
+@supports (corner-shape: squircle) { .arQ__card { border-radius: 59px; corner-shape: squircle; } }
+.arQ__card p { margin: 0; }
+.arQ__card mark { background: none; color: var(--color-violet-500); }
+.arQ__big { display: block; margin: 4px 0 6px; font-size: 34px; line-height: 38px; font-weight: 700; letter-spacing: -0.03em; color: var(--color-violet-500); }
+.arQ__soft, .arQ__foot { color: color-mix(in srgb, var(--color-navy-500) 60%, transparent); }
+.arQ__foot { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; line-height: 20px; white-space: nowrap; }
+.arQ__sum { display: none; }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .arQ { --arQ: 400; }
+  .arQ.is-in { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .arQ__row { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+}
+@media (max-width: 767px) {
+  .arQ { box-sizing: border-box; margin-top: 40px; padding: 0 24px; }
+  .arQ__row { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .arQ__row:nth-child(2), .arQ__copy { display: none; }
+  .arQ__run { display: grid; gap: 24px; width: auto; animation: none; }
+  .arQ__card { width: auto; margin: 0; }
+  .arQ__sum { display: block; margin-bottom: 4px; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .arQ__row { -webkit-mask-image: none; mask-image: none; }
+  .arQ__copy { display: none; }
+  .arQ__run { width: auto; justify-content: center; animation: none; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) {
+  .arQ { box-sizing: border-box; padding: 0 24px; }
+  .arQ__run { gap: 24px; }
+  .arQ__card { flex: 0 1 440px; margin: 0; }
+}

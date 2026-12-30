@@ -1,0 +1,17 @@
+/* E12 · «We bring people who install your app»: три факта через точку, без галочек и без плашек
+   Где: главная, раздел «We bring people who install your app and rate it», строка фактов под описанием справа:
+   «App Store only», «In up to 150 countries», «Sized to your rating volume».
+   Было: три плашки-пилюли с рамкой 1 px (navy 14 %) и фиолетовой галочкой, по 10 px между ними; на 1440 px встают
+   двумя строками — две плашки и одна.
+   Стало: галочек и рамок нет, факты идут строкой через точку «·» того же цвета, что текст, по 10 px с каждой стороны.
+   Шрифт, кегль, начертание и цвет текста — как на проде. На телефоне факты встают в две строки; точка стоит только
+   между фактами одной строки — ни в конце строки, ни в начале следующей её нет.
+   Решение владельца на rankforge 16.12.2026 (там E24, три факта под кнопками первого экрана): «галочки нафиг, просто
+   через точку в центре».
+   В исходнике: у списка .ar-facts убрать иконки lucide-check, у пунктов — рамку, отступы и скругление. Точка — перед
+   каждым пунктом, в поле 24 px; список сдвинут влево на эти 24 px и обрезан по левому краю, поэтому точка первого
+   пункта каждой строки не видна, а текст стоит там же, где на проде. */
+[data-lm-page="home"] main ul.ar-facts { gap: 0; row-gap: 6px; margin-left: -24px; clip-path: inset(-12px -12px -12px 24px); }
+[data-lm-page="home"] main ul.ar-facts > li { padding: 0; border: 0; border-radius: 0; gap: 0; }
+[data-lm-page="home"] main ul.ar-facts > li > svg.lucide-check { display: none; }
+[data-lm-page="home"] main ul.ar-facts > li::before { content: "·"; flex: none; width: 24px; text-align: center; }

@@ -1,0 +1,47 @@
+/* E25 · Разделы: короткие названия над заголовками, те же названия в меню шапки
+   Владелец 22.12: «мелкие подзаголовки назови понятно и кратко и добавь в меню сверху, чтоб был быстрый переход».
+   Где: главная — подписи капсом над заголовками десяти разделов и шапка.
+   Было → стало:
+   • WHAT WE DO → SERVICE; HOW IT WORKS → PROCESS; CLIENTS → RESULTS; WHY IT MATTERS → IMPACT; WHEN YOU NEED IT → USE CASES;
+     CLIENTS SAY → REVIEWS; GEO → COUNTRIES. Прежними остались WHY US, TEAM, FAQ и GET STARTED: они уже короткие и понятные;
+   • в шапке между логотипом и кнопкой — все десять разделов. Нажатие плавно прокручивает к разделу: подпись встаёт на
+     128 px от верха окна (на телефоне 104). Раздел на экране подсвечен в меню фиолетовым. GET STARTED в меню нет: туда ведёт кнопка Grow my app;
+   • уже 1240 px пункты не помещаются в ряд — вместо них кнопка меню справа, список открывается под шапкой, кнопка становится крестиком.
+     Закрывают его крестик, нажатие мимо, Esc и выбор раздела.
+   Вид меню (владелец: «меню капсом и мельче, а между разделами тоже меньше пробела, и сделай ховер как в rankforge: плавно засвет
+   ховера и тускнеют остальные»; 24.12: «ещё меньше текст в меню», «на один, не так мелко», потом «чуть больше, но без капса»): обычные строчные 13 px (30.12: «хочется чуть мельче шрифт тут», до этого 14), шаг 18 px. До этого был капс 15, затем 12 и 11 px. Пункт под мышью — 100 %, остальные гаснут до 32 %
+   за 0.45 с и возвращаются за 0.7 с, cubic-bezier(0.4, 0, 0.2, 1) — те же числа, что в шапке rankforge.
+   Ход списка: вперёд cubic-bezier(0.72, 0, 0, 1), назад cubic-bezier(1, 0, 0.28, 1).
+   В исходнике: id (service, results, impact, use-cases, why-us, reviews, team, countries, faq) и scroll-margin-top — на подписи раздела,
+   id process — на самом .ar-rail-section, он прилипает к верху; id results — на неподвижном контейнере сцены (E44); меню — компонент шапки со ссылками на них. В копии всё это делает парный скрипт E25-section-names-menu.js. */
+[data-lm-page="home"] main p.ar-stack-eyebrow { scroll-margin-top: 128px; }
+[data-lm-page="home"] main > .ar-rail-section { scroll-margin-top: 0; }
+@media (max-width: 639px) { [data-lm-page="home"] main p.ar-stack-eyebrow { scroll-margin-top: 104px; } }
+.arM { display: none; flex: 1; justify-content: center; gap: 18px; white-space: nowrap; animation: arM-in .3s linear; }
+.arM a, .arM__p a { color: var(--color-navy-500); font-weight: 600; text-decoration: none; transition: color .2s linear; }
+.arM a { position: relative; font-size: 13px; line-height: 40px; opacity: .74; transition: color .2s linear, opacity .7s cubic-bezier(0.4, 0, 0.2, 1); }
+.arM a[aria-current] { opacity: 1; }
+:is(.arM, .arM__p) a[aria-current] { color: var(--color-violet-500); }
+/* наведение — как в шапке rankforge: пункт под мышью яркий, остальные гаснут до 32 %; зона пункта — до середины промежутка, ряд не мигает */
+@media (hover: hover) {
+  .arM a::after { content: ''; position: absolute; inset: -10px -8px; }
+  .arM:has(> a:hover) > a { opacity: .32; transition: color .2s linear, opacity .45s cubic-bezier(0.4, 0, 0.2, 1); }
+  .arM > a:hover { opacity: 1 !important; }
+  .arM__p a:not([aria-current]):hover { color: var(--color-violet-500); }
+}
+@keyframes arM-in { from { opacity: 0; } }
+
+.arM__b { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--color-violet-100); cursor: pointer; animation: arM-in .3s linear; }
+.arM__b i { position: absolute; left: 13px; top: 21px; width: 18px; height: 2px; border-radius: 1px; background: var(--color-navy-500); transform: translateY(-3.5px); transition: transform .35s cubic-bezier(1, 0, 0.28, 1); }
+.arM__b i + i { transform: translateY(3.5px); }
+.is-menu .arM__b i { transform: rotate(45deg); transition: transform .5s cubic-bezier(0.72, 0, 0, 1); }
+.is-menu .arM__b i + i { transform: rotate(-45deg); }
+.arM__v { position: fixed; inset: 0; z-index: -1; background: color-mix(in srgb, var(--color-navy-500) 18%, transparent); opacity: 0; visibility: hidden; transition: opacity .35s linear, visibility 0s .35s; }
+.arM__p { position: absolute; top: calc(100% + 8px); right: max(40px, calc((100% - 72rem) / 2)); width: 260px; max-height: calc(100svh - 110px); overflow: auto; padding: 12px; border-radius: 28px; background: #fff; box-shadow: var(--ar-plate-shadow);
+  display: grid; opacity: 0; visibility: hidden; transform: translateY(-16px); transition: transform .35s cubic-bezier(1, 0, 0.28, 1), opacity .25s linear .1s, visibility 0s .35s; }
+.arM__p a { padding: 0 16px; font-size: 16px; line-height: 44px; border-radius: 16px; }
+.is-menu .arM__v { opacity: 1; visibility: visible; transition: opacity .35s linear; }
+.is-menu .arM__p { opacity: 1; visibility: visible; transform: none; transition: transform .5s cubic-bezier(0.72, 0, 0, 1), opacity .25s linear; }
+@media (min-width: 1240px) { .arM { display: flex; } .arM__b, .arM__p, .arM__v { display: none; } }
+@media (max-width: 639px) { .arM__p { left: 12px; right: 12px; width: auto; } }
+@media (prefers-reduced-motion: reduce) { .arM__b i, .arM__p, .arM__v { transition: none !important; } }

@@ -1,0 +1,70 @@
+/* E40 · «How we get it done»: шаги — раскрывающийся список справа от картинки, вместе с прогрессом
+   Владелец 24.12, к скриншоту раздела: «тут меняем формат: прогресс делаем справа от картинки, и там же блоки, которые с заголовками, и текущий открыт, и
+   можно щёлкать на любой, и он раскрывается»; следом: «капс в 3 разделах не делать фиолетовым, а бледным, просто от синего»;
+   «заголовки не такие жирные и крупные, а вместо капса сверху сделать 01. и т. д., также бледно»; «прогресс как-то должен идти автоматом, если не крутить скролл».
+   Где: главная, раздел Process, от 1024 px. Ниже — прежний список: шаги друг под другом, у каждого своя картинка.
+   Было: прогресс со звёздами слева от картинки, справа — один шаг, остальных не видно.
+   Стало:
+   • картинка слева, справа — все три шага сразу: у каждого звезда, номер и заголовок; у текущего раскрыто описание;
+   • прогресс идёт через звёзды этого списка: линия шага заполняется вместе с прокруткой, пройденная звезда — закрашена и бледная, текущая — светло-фиолетовая
+     и крупнее, следующая — контур;
+   • заголовок текущего шага — 100 %, следующих — 55 %, пройденных — 37 %, их номера тоже бледнее в полтора раза (30.12: «те, которые уже просмотрены,
+     сделать ещё бледнее раза в 1.5, а то нет разницы визуально»). Звезда и линия
+     пройденного шага — тоже 37 % («это тоже бледнеет»);
+   • щелчок по любому шагу (или Enter и пробел с клавиатуры) раскрывает его. Раздел закреплён на экране, поэтому страница при щелчке стоит на месте:
+     меняются только список и картинка. Прокрутка дальше продолжает с этого шага;
+   • без прокрутки шаги идут сами: 0.9 с тишины — и линия текущего шага заполняется за 6 с, дальше следующий, на последнем останавливается. Любое действие
+     (колесо, касание, щелчок, клавиша) ставит на паузу, через 0.9 с ход продолжается с того же места. Если до закрепления раздела осталось меньше
+     12 % окна, страница сама докручивается. При «уменьшить движение» и пока на шаге фокус с клавиатуры — не идёт;
+   • описание раскрывается за 0.6 с, кривая владельца cubic-bezier(0.72, 0, 0, 1). Место под описание у всех шагов одно, поэтому список не прыгает;
+   • вместо подписей капсом SET UP, DELIVERY, RESULT — номера 01. 02. 03., бледные: #635C8C на тёмном, #ACA9CA на светлом, на телефоне тоже (25.12: «цифры сильнее бледнее»; были
+     #9793C7 и #6F6BA3).
+   Заголовок шага 28 px, medium, в две строки, вместо 40 bold (25.12: «заголовки верни размер и в 2 строчки»; день стояли 22 px в одну); на телефоне 24
+   medium. Тексты — как на проде.
+   В исходнике: в .ar-rail-grid убрать колонку .ar-rail; .ar-rail-step — в столбик, без aria-hidden, заголовок шага — кнопкой с aria-expanded; щелчок ставит
+   прокрутку на начало шага: верх .ar-rail-outer + (номер + 0.02) / 3 её хода. Ход линии и щелчок — edits/E40-process-accordion.js. */
+[data-lm-page="home"] main :is(.ar-rail-text, .ar-rail-list) { counter-reset: step; }
+[data-lm-page="home"] main :is(.ar-rail-step, .ar-rail-list-item) { counter-increment: step; }
+[data-lm-page="home"] main .ar-rail-section .ar-rail-step-eyebrow { font-size: 0; letter-spacing: 0; color: color-mix(in srgb, #635C8C calc(var(--gT, 1) * 100%), #ACA9CA) !important; }
+[data-lm-page="home"] main .ar-rail-section .ar-rail-step-eyebrow::before { content: counter(step, decimal-leading-zero) "."; font-size: 16px; line-height: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+[data-lm-page="home"] main .ar-rail-list .ar-rail-step-title { font-size: 24px; font-weight: 500; letter-spacing: -.015em; line-height: 30px; }
+@media (min-width: 1024px) {
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; }
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail { display: none; }
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-text { --gap: 24px; --ink: var(--gInk, var(--color-white-000)); display: flex; flex-direction: column; gap: var(--gap); }
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-text > .ar-rail-step { position: relative; padding-left: 56px; opacity: 1; transform: none; transition: none; cursor: pointer; outline: 0; }
+  /* звезда шага и линия до следующей */
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-step::before {
+    content: ""; position: absolute; left: 4px; top: -3px; width: 22px; height: 22px; background: color-mix(in srgb, var(--ink) 55%, transparent);
+    -webkit-mask: url(icons/rail-star-line.svg) center / contain no-repeat; mask: url(icons/rail-star-line.svg) center / contain no-repeat;
+    transition: background-color .25s ease, transform .6s cubic-bezier(.72, 0, 0, 1);
+  }
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-step:has(~ .is-active)::before,
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-step.is-active::before { background: var(--ink); -webkit-mask-image: url(icons/rail-star-fill.svg); mask-image: url(icons/rail-star-fill.svg); }
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-step:has(~ .is-active)::before { background: color-mix(in srgb, var(--ink) 37%, transparent); }   /* пройденный шаг гаснет целиком */
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-step.is-active::before { background: var(--gEye, var(--color-violet-200)); transform: scale(1.4); }
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-step::after {
+    content: ""; position: absolute; left: 14px; top: 32px; bottom: calc(15px - var(--gap)); width: 2px;
+    background: linear-gradient(var(--ink) 0 0) top / 100% calc(var(--k, 0) * 100%) no-repeat, color-mix(in srgb, var(--ink) 16%, transparent);
+    transition: opacity .25s ease;
+  }
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-step:has(~ .is-active)::after { opacity: .37; }
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-step:last-child::after { bottom: 0; }
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-text .ar-rail-step > .ar-rail-step-title { margin-top: 8px; font-size: min(28px, 2.2vw); font-weight: 500; letter-spacing: -.015em; line-height: 1.143; text-wrap: balance; transition: color .25s ease; }
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-text .ar-rail-step:not(.is-active) > .ar-rail-step-title { color: color-mix(in srgb, var(--ink) 55%, transparent); }
+  /* пройденный шаг бледнее следующего в полтора раза: 55 → 37 %, номер — на столько же */
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-text .ar-rail-step:has(~ .is-active) > .ar-rail-step-title { color: color-mix(in srgb, var(--ink) 37%, transparent); }
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-step > .ar-rail-step-eyebrow { transition: opacity .25s ease; }
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-step:has(~ .is-active) > .ar-rail-step-eyebrow { opacity: .67; }
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-text .ar-rail-step:not(.is-active):is(:hover, :focus-visible) > .ar-rail-step-title { color: var(--ink); }
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-text .ar-rail-step:focus-visible > .ar-rail-step-title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-step > .ar-rail-step-body {
+    margin: 0; height: 0; overflow: hidden; opacity: 0; transition: height .6s cubic-bezier(.72, 0, 0, 1), opacity .6s cubic-bezier(.72, 0, 0, 1);
+  }
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-step > .ar-rail-step-body::before { content: ""; display: block; height: 12px; }
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-step.is-active > .ar-rail-step-body { height: var(--h, auto); opacity: 1; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-step::before,
+  [data-lm-page="home"] main .ar-rail-outer .ar-rail-step > .ar-rail-step-body { transition: none; }
+}

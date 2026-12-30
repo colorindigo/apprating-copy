@@ -1,0 +1,51 @@
+/* E27 · «Three situations…»: все карточки бледные, под курсором карточка плавно заливается фиолетовым, растёт и даёт тень
+   Владелец 22.12: «ховер на блоки и увеличение их немного, как на ранкфордже, и без глюков сразу, почини это навсегда:
+   чтоб тень нормально перекрывала соседние объекты, плавно и без скачков»; следом: «дёргано ховер
+   работает, нет плавности», «быстрее, но равномерно».
+   Где: главная, раздел Use cases, три карточки. Они ведут к действию: в каждой есть кнопка. Карточки без действия при
+   наведении не меняются — решение владельца от 16.12.
+   30.12: «вот тут уже нужен ховер фиолетовый, но чтоб нормально плавно всё переходило, а не дёргано», «дефолт все бледные».
+   Было: наведения не было, первая карточка фиолетовая всегда.
+   Стало: карточка растёт до 103 %, под ней проявляется размытая тень в тон сайта. 0.26 с туда и столько же обратно, ход ровный.
+   В покое все три карточки бледные, на телефоне тоже. Под курсором карточка становится фиолетовой — той же, какой была первая: белые тексты, теги и
+   иконка, белая кнопка с тёмной надписью. Цвет растекается от места, где вошёл курсор, мягким краем в 180 px, 0.45 с; курсор ушёл — стекает к
+   месту, где он вышел.
+   Почему цвет не дёргается: части не перекрашиваются каждая сама. Фиолетовая карточка — вторая копия поверх бледной, её открывает одна маска. Простое
+   перекрашивание пробовали: на полпути буквы и кнопка сравнивались по тону с фоном, и карточка на 0.1 с гасла целиком.
+   Почему не скачет — это правило для всех карточек:
+   • тень не у самой карточки, а отдельным слоем в той же ячейке, поверх всех карточек (z-index 1). Тень рисуется только
+     снаружи своего прямоугольника, поэтому свою карточку она не закрывает, а на соседние ложится;
+   • порядок слоёв при наведении не меняется: никаких z-index в :hover. От него тень пропадает под соседом рывком;
+   • рост и тень считаются от одного пройденного пути, скорость постоянная. Кривая с резким вылетом проходила четверть пути
+     за кадр, а переход CSS при уходе мыши на полпути начинает заново — это и были рывки;
+   • меняются только масштаб и прозрачность слоя тени, сам box-shadow не анимируется;
+   • наведение ловит ячейка: она стоит на месте, и на краю карточка не дрожит;
+   • только для мыши: на телефоне после касания ничего не залипает.
+   В исходнике: класс ar-tile-accent у первой карточки снять; обернуть карточку в ячейку сетки (position: relative; display: grid, без z-index), рядом с
+   карточкой — пустой слой тени; внутри карточки — её копия с классом ar-tile-accent, без кнопки, aria-hidden; в кнопке — копия надписи на белом; ход — в edits/E27-tile-hover.js. */
+[data-lm-page="home"] .arT { position: relative; display: grid; min-width: 0; }
+[data-lm-page="home"] .arT > .ar-tile { min-width: 0; }
+[data-lm-page="home"] .arT > .arT__s {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: 32px; opacity: 0;
+  box-shadow: 0 53px 110px 0 color-mix(in srgb, color-mix(in srgb, var(--color-violet-500) 60%, var(--color-navy-500)) 22%, transparent);
+}
+@supports (corner-shape: squircle) { [data-lm-page="home"] .arT > .arT__s { border-radius: 59px; corner-shape: squircle; } }
+/* фиолетовая копия карточки и белая копия кнопки: одна волна, --hx и --hy — откуда она идёт, --hr — докуда дошла */
+[data-lm-page="home"] .arT > .ar-tile { position: relative; }
+[data-lm-page="home"] .arT > .ar-tile > .ar-tile-action { position: relative; z-index: 2; }
+[data-lm-page="home"] .arT .ar-tile-action .arB__fill { background: var(--accent); }
+[data-lm-page="home"] .arT .arT__lit { position: absolute; inset: 0; z-index: 1; min-height: 0; margin: 0; pointer-events: none; visibility: hidden; }
+[data-lm-page="home"] main .ar-swipe .arT .arT__lit .ar-tile-body { color: var(--color-white-000) !important; }
+.arT__btn { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; gap: inherit; padding: inherit; border-radius: inherit; corner-shape: inherit; pointer-events: none; visibility: hidden; background: var(--color-white-000); color: var(--color-navy-500); }
+.arT__lit, .arT__btn {
+  --wave: radial-gradient(circle at calc(var(--hx) - var(--bx, 0px)) calc(var(--hy) - var(--by, 0px)), #000 calc(var(--hr) - 180px), rgb(0 0 0 / .84) calc(var(--hr) - 135px), rgb(0 0 0 / .5) calc(var(--hr) - 90px), rgb(0 0 0 / .16) calc(var(--hr) - 45px), transparent var(--hr));
+}
+[data-lm-page="home"] .arT > .is-lit :is(.arT__lit, .arT__btn) { visibility: visible; -webkit-mask-image: var(--wave); mask-image: var(--wave); }
+[data-lm-page="home"] .arT > .is-lit.is-full :is(.arT__lit, .arT__btn) { -webkit-mask-image: none; mask-image: none; }
+[data-lm-page="home"] .arT > .is-lit .btn:not(.arB) { background: var(--color-white-000); color: var(--color-navy-500); }   /* без E03 */
+@media (prefers-reduced-motion: reduce) { [data-lm-page="home"] .arT > .is-lit :is(.arT__lit, .arT__btn) { -webkit-mask-image: none; mask-image: none; opacity: var(--hk); } }
+@media (hover: hover) and (pointer: fine) {
+  [data-lm-page="home"] .arT > .ar-tile { will-change: transform; }
+  [data-lm-page="home"] .arT > .arT__s { will-change: transform, opacity; }
+}
+@media (max-width: 767px) { [data-lm-page="home"] .arT > .arT__s { display: none; } }

@@ -1,0 +1,35 @@
+/* E07 · Скругления — сквирклом: кнопки, плашки, карточки, панели
+   Решение владельца на rankforge 16.12.2026: «все кнопки и скругления у форм делать сквирклом, как мы обычно делаем».
+   Где: главная — кнопки (кроме круглой в шапке), баннер куки, карточки разделов, фото команды, панели FAQ и финального блока, рамки
+   примеров, плашки первого экрана.
+   Было: углы — дуга окружности.
+   Стало: углы — сквиркл, как при сглаживании 100 % в Figma. На глаз радиусы те же; число в стиле больше в 1.83 раза:
+   сквиркл с тем же числом выглядит острее дуги. 12 → 22 (кнопки, плашки примеров), 14 → 26 (значки карточек «Why us»),
+   18 → 33 и 20 → 37 (плашки первого экрана), 24 → 44 (панели примеров), 28 → 51 (рамки примеров, «призраки» первого
+   экрана), 32 → 59 (карточки, фото команды; на телефоне у фото 18 → 33), 40 → 73 (рамка «Why it matters»), 48 → 88 (панели FAQ, отзывов и финального блока).
+   Работает в Chrome и Edge с версии 139. Safari и Firefox corner-shape пока не знают: для них всё внутри @supports, углы
+   остаются прежними дугами.
+   Не трогали: круглые плашки и пилюли (шапка, её кнопка, чипы стран, теги), телефон и детали внутри него.
+   В исходнике: рядом с --radius-button, --radius-card, --radius-panel добавить corner-shape: squircle и под @supports
+   поднять переменные до 22, 22 и 44 px; радиусам ar-* — то же умножение. */
+@supports (corner-shape: squircle) {
+  [data-lm-page="home"] .rounded-button:not(body > header *),
+  [data-lm-page="home"] .rounded-card:not(.ar-phone *) { border-radius: 22px !important; corner-shape: squircle; }
+  [data-lm-page="home"] .arB__fill { corner-shape: squircle; }
+  [data-lm-page="home"] main .rounded-panel:not(.ar-phone *) { border-radius: 44px !important; corner-shape: squircle; }
+  [data-lm-page="home"] main .ar-tile-icon { border-radius: 26px !important; corner-shape: squircle; }
+  [data-lm-page="home"] main .ar-feed-item { border-radius: 33px !important; corner-shape: squircle; }
+  [data-lm-page="home"] main .ar-float { border-radius: 37px !important; corner-shape: squircle; }
+  [data-lm-page="home"] main .ar-ghost,
+  [data-lm-page="home"] main .ar-rail-card,
+  [data-lm-page="home"] main .ar-rail-card-in,
+  [data-lm-page="home"] main .ar-frame-in { border-radius: 51px !important; corner-shape: squircle; }
+  [data-lm-page="home"] main .ar-tile,
+  [data-lm-page="home"] main .ar-card,
+  [data-lm-page="home"] main .ar-fan-card { border-radius: 59px !important; corner-shape: squircle; }
+  [data-lm-page="home"] main .ar-team-photo { border-radius: 59px; corner-shape: squircle; }
+  @media (max-width: 639px) { [data-lm-page="home"] main .ar-team-photo { border-radius: 33px; } }
+  [data-lm-page="home"] main .ar-frame { border-radius: 73px !important; corner-shape: squircle; }
+  [data-lm-page="home"] main .ar-panel,
+  [data-lm-page="home"] main .ar-fan-panel { border-radius: 88px !important; corner-shape: squircle; }
+}

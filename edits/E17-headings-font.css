@@ -1,0 +1,15 @@
+/* E17 · Заголовки — Figtree Bold вместо Bricolage Grotesque
+   Владелец 30.12: «вижу все заголовки, замени всё везде на Figtree и удали этот шрифт», про начертание 800 — «не такой делать
+   жирный заголовок», про 600 — «можно чуть болдовее».
+   Где: главная, всё, что было набрано Bricolage Grotesque:
+   • первый экран — «Stop losing installs»;
+   • заголовки разделов, карточек, шагов и формы заявки; «4 out of 5 users…»;
+   • крупные числа: рейтинги и дни в Results, 4.5 и 3.2 в Impact, номера в звёздах Why us; подписи на скриншотах в телефонах первого экрана (E16).
+   Было: Bricolage Grotesque 800. Стало: Figtree 700, шрифт — тот же, что у кнопок, меню и текста.
+   Шаги Process остаются 500, строка подвала — 400: их вес задан в E40 и E42.
+   Кегль, интерлиньяж и трекинг прежние. Буквы чуть уже, поэтому «Your app deserves 5 stars» на компьютере встаёт в одну строку.
+   Новых файлов нет: Figtree уже загружается на сайте, одним файлом на все начертания. У всех устройств заголовки одинаковые.
+   В исходнике: переменная --font-ar-display указывает на Figtree, вес 700 — в стилях заголовков; подключение Bricolage Grotesque можно убрать, если его не берут другие страницы. */
+[data-lm-page="home"] [class*="__variable_"],
+[data-lm-page="home"] .ar3d-view { --font-ar-display: Figtree, "Figtree Fallback" !important; }
+[data-lm-page="home"] :is(.ar-display, .ar-tile-title, .ar-quote, .ar-float-big, .ar-card-figure, .ar-rail-step-title, .ar-fan-headline, .ar-lead-rating, .ar-team-name, .ar-flow-title, .ar-flow-num) { font-weight: 700; }

@@ -1,0 +1,24 @@
+/* E37 · Поля и левый край: всё начинается с одной линии
+   Где: главная.
+   Было:
+   • телефон — поля разделов 24 px, а у «How we get it done» и подвала 16: заголовок и логотип стояли левее остальных; ленты
+     карточек (Service, Use cases, Why us) обрывались в 8 px от края экрана;
+   • телефон, «How we get it done» — звезда шага лежала над подписью вплотную и торчала влево на 5 px; от подписи раздела до
+     заголовка 32 px вместо 16;
+   • подвал с планшета и шире — контейнер 1280 px с полем 32, у разделов 1232 с полем 40: на 1440 px логотип подвала стоял на 32 px левее всего
+     остального.
+   Стало: на телефоне у всех разделов и подвала поле 24, ленты уходят за край экрана; пример в «How we get it done» прежней ширины 310 (поле рамки 24 → 16); звезда — в одной строке с подписью шага;
+   подвал — в том же контейнере, что разделы.
+   В исходнике: --gutter на телефоне 24 px; .ar-rail-list — поля 24; у подвала — классы контейнера разделов (max-w-[77rem] px-6 sm:px-10). */
+[data-lm-page="home"] body footer.bg-bg > .mx-auto { max-width: 77rem !important; padding-inline: 24px !important; }   /* ширина и поле стоят в атрибуте style */
+@media (min-width: 640px) { [data-lm-page="home"] body footer.bg-bg > .mx-auto { padding-inline: 40px !important; } }
+@media (max-width: 767px) {
+  html[data-lm-page="home"] { --gutter: 24px; }
+  [data-lm-page="home"] main .ar-rail-list { padding-inline: 24px; }
+  [data-lm-page="home"] main .ar-rail-list .ar-rail-card-in { padding: 16px; }
+  [data-lm-page="home"] main .ar-rail-list > .ar-stack-eyebrow { margin-bottom: 0; }
+  [data-lm-page="home"] main .ar-rail-list-item { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: center; }
+  [data-lm-page="home"] main .ar-rail-list-item > * { grid-column: 1 / -1; }
+  [data-lm-page="home"] main .ar-rail-list-item > .ar-rail-dot { grid-area: 1 / 1; transform: none; margin-left: -1px; }
+  [data-lm-page="home"] main .ar-rail-list-item > .ar-rail-step-eyebrow { grid-area: 1 / 2; }
+}
