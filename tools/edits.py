@@ -29,6 +29,10 @@ VARIANTS = [
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 
+# сцена телефонов (E16) — цепочка из пяти шагов: каждый файл просит следующий. Главная просит их сразу все, из шапки
+PRELOAD = ["scene.js", "screens.js", "vpn.js", "floor.js", "metal.js", "vendor/three.module.js", "vendor/three.core.js",
+           "vendor/GLTFLoader.js", "vendor/BufferGeometryUtils.js", "vendor/SkeletonUtils.js"]
+
 JS = r"""(function () {
   var EDITS = __EDITS__, VARS = __VARIANTS__.filter(function (g) { return g.items.length; }), VIDS = [], allOff = false;
   var base = document.currentScript.src.replace(/edits\.js.*$/, '');
@@ -147,8 +151,11 @@ def main():
         # панель подключается с меткой сборки: иначе браузер держит старый edits.js со старыми версиями правок
         depth = os.path.relpath(page, ROOT).count(os.sep)
         tag = f"<script src=\"{'../' * depth}edits/edits.js?v={build}\"></script>"
+        if name == "home":
+            tag += "".join(f"<link data-ar-pre rel=\"modulepreload\" href=\"edits/phone3d/{p}\">" for p in PRELOAD)
+            tag += "<link data-ar-pre rel=\"preload\" as=\"fetch\" crossorigin href=\"edits/phone3d/phone.glb\">"
         if "edits/edits.js" in html:
-            html = re.sub(r"<script src=\"[./]*edits/edits\.js(\?v=\d+)?\"></script>", tag, html)
+            html = re.sub(r"<script src=\"[./]*edits/edits\.js(\?v=\d+)?\"></script>(?:<link data-ar-pre[^>]*>)*", tag, html)
         else:
             html = html.replace("</head>", tag + "</head>", 1)
             added += 1
