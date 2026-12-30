@@ -1164,7 +1164,7 @@ phone.glb — 224 КБ (сжатая при отдаче — 101 КБ); мета
 .s3-first { left: 16px; top: 256px; transform-origin: 50% 0; }
 .s3-second { left: 224px; top: 256px; }
 .s3-shot { position: relative; display: block; width: 200px; height: 446px; border-radius: 26px; overflow: hidden; background: var(--color-violet-500); color: #fff; }
-.s3-shot > b { position: absolute; left: 0; right: 0; top: 24px; text-align: center; font: 600 24px/26px var(--font-ar-display), sans-serif; letter-spacing: -.5px; }
+.s3-shot > b { position: absolute; left: 0; right: 0; top: 24px; text-align: center; font: 700 24px/26px var(--font-ar-display), sans-serif; letter-spacing: -.5px; }
 .s3-shot-1 { background: linear-gradient(180deg, var(--color-violet-100), #cbb2f3); color: var(--color-navy-500); }   /* #cbb2f3 — второй тон иконки */
 .s3-shot-2 { background: #fff; color: var(--color-navy-500); box-shadow: 0 10px 34px color-mix(in srgb, var(--ar-shadow) 8%, transparent); }
 .s3-mini { position: absolute; left: 15px; right: 15px; top: 104px; height: 372px; padding: 38px 7px 0; border-radius: 32px; border: 5px solid var(--bezel); background: #fff; color: var(--color-navy-500); display: flex; flex-direction: column; align-items: stretch; gap: 8px; box-shadow: 0 30px 100px color-mix(in srgb, var(--ar-shadow) 17%, transparent); }
@@ -1250,19 +1250,19 @@ phone.glb — 224 КБ (сжатая при отдаче — 101 КБ); мета
 @media (prefers-reduced-motion: reduce) { .ar3d-view, .ar3d-view * { transition: none !important; animation: none !important; } }
 ```
 
-## E17 · Заголовки — Figtree SemiBold вместо Bricolage Grotesque
+## E17 · Заголовки — Figtree Bold вместо Bricolage Grotesque
 
-Владелец 30.12: «вижу все заголовки, замени всё везде на Figtree и удали этот шрифт», следом про начертание: «не такой делать  
-жирный заголовок».  
+Владелец 30.12: «вижу все заголовки, замени всё везде на Figtree и удали этот шрифт», про начертание 800 — «не такой делать  
+жирный заголовок», про 600 — «можно чуть болдовее».  
 Где: главная, всё, что было набрано Bricolage Grotesque:  
 • первый экран — «Stop losing installs»;  
 • заголовки разделов, карточек, шагов и формы заявки; «4 out of 5 users…»;  
 • крупные числа: рейтинги и дни в Results, 4.5 и 3.2 в Impact, номера в звёздах Why us; подписи на скриншотах в телефонах первого экрана (E16).  
-Было: Bricolage Grotesque 800. Стало: Figtree 600 — тот же шрифт и вес, что у кнопок, меню и заголовков юридических страниц.  
+Было: Bricolage Grotesque 800. Стало: Figtree 700, шрифт — тот же, что у кнопок, меню и текста.  
 Шаги Process остаются 500, строка подвала — 400: их вес задан в E40 и E42.  
 Кегль, интерлиньяж и трекинг прежние. Буквы чуть уже, поэтому «Your app deserves 5 stars» на компьютере встаёт в одну строку.  
 Новых файлов нет: Figtree уже загружается на сайте, одним файлом на все начертания. У всех устройств заголовки одинаковые.  
-В исходнике: переменная --font-ar-display указывает на Figtree, вес 600 — в стилях заголовков; подключение Bricolage Grotesque можно убрать, если его не берут другие страницы.
+В исходнике: переменная --font-ar-display указывает на Figtree, вес 700 — в стилях заголовков; подключение Bricolage Grotesque можно убрать, если его не берут другие страницы.
 
 **Где встречается** (узлов в разметке, которую отдаёт сервер):
 
@@ -1277,7 +1277,7 @@ phone.glb — 224 КБ (сжатая при отдаче — 101 КБ); мета
 ```css
 [class*="__variable_"],
 .ar3d-view { --font-ar-display: Figtree, "Figtree Fallback" !important; }
-:is(.ar-display, .ar-tile-title, .ar-quote, .ar-float-big, .ar-card-figure, .ar-rail-step-title, .ar-fan-headline, .ar-lead-rating, .ar-team-name, .ar-flow-title, .ar-flow-num) { font-weight: 600; }
+:is(.ar-display, .ar-tile-title, .ar-quote, .ar-float-big, .ar-card-figure, .ar-rail-step-title, .ar-fan-headline, .ar-lead-rating, .ar-team-name, .ar-flow-title, .ar-flow-num) { font-weight: 700; }
 ```
 
 ## E18 · Меню на всю ширину контента
@@ -1763,7 +1763,7 @@ main .ar-fan-panel:has(.arQ) > .ar-fan { position: absolute; width: 1px; height:
 @supports (corner-shape: squircle) { .arQ__card { border-radius: 59px; corner-shape: squircle; } }
 .arQ__card p { margin: 0; }
 .arQ__card mark { background: none; color: var(--color-violet-500); }
-.arQ__big { display: block; margin: 4px 0 6px; font-size: 34px; line-height: 38px; font-weight: 600; letter-spacing: -0.03em; color: var(--color-violet-500); }
+.arQ__big { display: block; margin: 4px 0 6px; font-size: 34px; line-height: 38px; font-weight: 700; letter-spacing: -0.03em; color: var(--color-violet-500); }
 .arQ__soft, .arQ__foot { color: color-mix(in srgb, var(--color-navy-500) 60%, transparent); }
 .arQ__foot { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; line-height: 20px; white-space: nowrap; }
 .arQ__sum { display: none; }
@@ -2361,9 +2361,9 @@ main .ar-stack-grid.arR > .ar-stack-head { position: static; }
 .arR__sky { position: absolute; left: 66%; top: 56%; width: max(250cqh, 118cqw); aspect-ratio: 1; height: auto; transform: translate(-50%, -50%); overflow: visible; }
 .arR__hi { stop-color: var(--sky); stop-opacity: var(--hi); } .arR__lo { stop-color: var(--sky); stop-opacity: .02; }
 .arR__who { position: absolute; left: var(--pad); top: 38px; display: grid; gap: 8px; }
-.arR__who b { font-size: clamp(32px, 3.9cqw, 48px); line-height: 1.08; font-weight: 600; letter-spacing: -.025em; }
+.arR__who b { font-size: clamp(32px, 3.9cqw, 48px); line-height: 1.08; font-weight: 700; letter-spacing: -.025em; }
 .arR__who small { font-size: 15px; line-height: 20px; }
-.arR__num { position: absolute; left: calc(var(--pad) - .055 * var(--n)); padding-inline: .02em; bottom: calc(45px - .13 * var(--n)); display: flex; font-weight: 600; font-size: var(--n); line-height: 1; height: .92em; align-items: center; overflow: hidden; transform-origin: 0 86%;
+.arR__num { position: absolute; left: calc(var(--pad) - .055 * var(--n)); padding-inline: .02em; bottom: calc(45px - .13 * var(--n)); display: flex; font-weight: 700; font-size: var(--n); line-height: 1; height: .92em; align-items: center; overflow: hidden; transform-origin: 0 86%;
   -webkit-mask: linear-gradient(transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(transparent, #000 8%, #000 92%, transparent); }
 .arR__num > b { font: inherit; }
 .arR__num > .arR__dot { width: .22em; text-align: center; }
@@ -2378,7 +2378,7 @@ main .ar-stack-grid.arR > .ar-stack-head { position: static; }
 .arR__facts b { font-size: 18px; line-height: 24px; font-weight: 600; }
 .arR__term { position: absolute; right: var(--pad); bottom: 29px; display: grid; justify-items: end; gap: 4px; }
 .arR__count { font-size: 18px; line-height: 1; font-weight: 600; }
-.arR__count b { font-weight: 600; font-size: clamp(48px, 16cqh, 88px); letter-spacing: -.03em; margin-right: 6px; }
+.arR__count b { font-weight: 700; font-size: clamp(48px, 16cqh, 88px); letter-spacing: -.03em; margin-right: 6px; }
 .arR__say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @supports (corner-shape: squircle) { .arR__card { border-radius: 73px; corner-shape: squircle; } }
 @media (max-width: 767px) {
@@ -2470,7 +2470,7 @@ main .ar-frame { background: var(--color-white-000); box-shadow: 0 48px 160px co
 .arW__s { position: relative; display: block; width: 84px; margin: -4px 0 0 -2px; }   /* белая звезда вырезана в плашке, внутри номер пункта */
 .arW__s svg { display: block; width: 100%; height: auto; overflow: visible; }
 .arW__s path { fill: var(--color-white-000); }
-.arW__s text { font-weight: 600; font-size: 25px; letter-spacing: 0; fill: var(--color-navy-500); }
+.arW__s text { font-weight: 700; font-size: 25px; letter-spacing: 0; fill: var(--color-navy-500); }
 .arW__b { display: block; fill: none; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 .arW__b { position: absolute; left: 30%; bottom: -68px; width: 340px; height: 340px; stroke: var(--color-white-000); }   /* та же иконка в фоне; уходит за правый и нижний край мимо углов, чтобы белая линия не выедала форму плашки */
 .arW li:nth-child(3) .arW__b { bottom: -22px; }   /* наушник целиком над нижним краем */
@@ -2496,7 +2496,7 @@ main .arW .ar-tile-body { position: relative; margin: 10px 0 0; font-size: 14px;
 • линия — светло-лиловая: фиолетовый 12 % по тону карточки. Тот же тон у пустых звёзд и у дорожек под полосками, серого не осталось;  
 • звёзды той же формы, но с мягкими лучами, как в Results: обводка в цвет заливки, размер прежний, 16 px;  
 • GET — белая плашка, текст прежний;  
-• 4.5 и 3.2 — Figtree SemiBold, как крупные рейтинги в Results.  
+• 4.5 и 3.2 — Figtree Bold, как крупные рейтинги в Results.  
 • те же мягкие звёзды 16 px — на картинках раздела Process (на вопрос «скруглить так же?» владелец ответил «Скруглить»).  
 В исходнике: у блока сравнения заменить --border и color-mix(--fg 6 %, 10 %) на этот тон; звезде дать stroke currentColor 3 и scale .92.
 
@@ -2523,7 +2523,7 @@ main .ar-frame-in .bg-bg-card span.h-1\.5 { background: var(--pale) !important; 
 main :is(.ar-frame-in .bg-bg-card, .ar-rail-card) .lucide-star[stroke-width="0"] { stroke-width: 3; }
 main :is(.ar-frame-in .bg-bg-card, .ar-rail-card) .lucide-star[stroke-width="0"] path { transform: scale(.92); transform-origin: 12px 12px; }
 main :is(.ar-frame-in .bg-bg-card, .ar-rail-card) .lucide-star[stroke-width="0"][style*="transparent"] { fill: var(--pale) !important; color: var(--pale) !important; }
-main .ar-frame-in .bg-bg-card .items-end > span:first-child { font-weight: 600; }
+main .ar-frame-in .bg-bg-card .items-end > span:first-child { font-weight: 700; }
 ```
 
 ## E48 · Process: панель примера без светлой подложки; на светлом фоне — тень, как у панели Impact

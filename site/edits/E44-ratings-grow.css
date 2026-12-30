@@ -45,9 +45,9 @@
 .arR__sky { position: absolute; left: 66%; top: 56%; width: max(250cqh, 118cqw); aspect-ratio: 1; height: auto; transform: translate(-50%, -50%); overflow: visible; }
 .arR__hi { stop-color: var(--sky); stop-opacity: var(--hi); } .arR__lo { stop-color: var(--sky); stop-opacity: .02; }
 .arR__who { position: absolute; left: var(--pad); top: 38px; display: grid; gap: 8px; }
-.arR__who b { font-size: clamp(32px, 3.9cqw, 48px); line-height: 1.08; font-weight: 600; letter-spacing: -.025em; }
+.arR__who b { font-size: clamp(32px, 3.9cqw, 48px); line-height: 1.08; font-weight: 700; letter-spacing: -.025em; }
 .arR__who small { font-size: 15px; line-height: 20px; }
-.arR__num { position: absolute; left: calc(var(--pad) - .055 * var(--n)); padding-inline: .02em; bottom: calc(45px - .13 * var(--n)); display: flex; font-weight: 600; font-size: var(--n); line-height: 1; height: .92em; align-items: center; overflow: hidden; transform-origin: 0 86%;
+.arR__num { position: absolute; left: calc(var(--pad) - .055 * var(--n)); padding-inline: .02em; bottom: calc(45px - .13 * var(--n)); display: flex; font-weight: 700; font-size: var(--n); line-height: 1; height: .92em; align-items: center; overflow: hidden; transform-origin: 0 86%;
   -webkit-mask: linear-gradient(transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(transparent, #000 8%, #000 92%, transparent); }
 .arR__num > b { font: inherit; }
 .arR__num > .arR__dot { width: .22em; text-align: center; }
@@ -62,7 +62,7 @@
 .arR__facts b { font-size: 18px; line-height: 24px; font-weight: 600; }
 .arR__term { position: absolute; right: var(--pad); bottom: 29px; display: grid; justify-items: end; gap: 4px; }
 .arR__count { font-size: 18px; line-height: 1; font-weight: 600; }
-.arR__count b { font-weight: 600; font-size: clamp(48px, 16cqh, 88px); letter-spacing: -.03em; margin-right: 6px; }
+.arR__count b { font-weight: 700; font-size: clamp(48px, 16cqh, 88px); letter-spacing: -.03em; margin-right: 6px; }
 .arR__say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @supports (corner-shape: squircle) { .arR__card { border-radius: 73px; corner-shape: squircle; } }
 @media (max-width: 767px) {

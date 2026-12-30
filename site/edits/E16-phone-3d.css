@@ -147,7 +147,7 @@
 .s3-first { left: 16px; top: 256px; transform-origin: 50% 0; }
 .s3-second { left: 224px; top: 256px; }
 .s3-shot { position: relative; display: block; width: 200px; height: 446px; border-radius: 26px; overflow: hidden; background: var(--color-violet-500); color: #fff; }
-.s3-shot > b { position: absolute; left: 0; right: 0; top: 24px; text-align: center; font: 600 24px/26px var(--font-ar-display), sans-serif; letter-spacing: -.5px; }
+.s3-shot > b { position: absolute; left: 0; right: 0; top: 24px; text-align: center; font: 700 24px/26px var(--font-ar-display), sans-serif; letter-spacing: -.5px; }
 .s3-shot-1 { background: linear-gradient(180deg, var(--color-violet-100), #cbb2f3); color: var(--color-navy-500); }   /* #cbb2f3 — второй тон иконки */
 .s3-shot-2 { background: #fff; color: var(--color-navy-500); box-shadow: 0 10px 34px color-mix(in srgb, var(--ar-shadow) 8%, transparent); }
 .s3-mini { position: absolute; left: 15px; right: 15px; top: 104px; height: 372px; padding: 38px 7px 0; border-radius: 32px; border: 5px solid var(--bezel); background: #fff; color: var(--color-navy-500); display: flex; flex-direction: column; align-items: stretch; gap: 8px; box-shadow: 0 30px 100px color-mix(in srgb, var(--ar-shadow) 17%, transparent); }
