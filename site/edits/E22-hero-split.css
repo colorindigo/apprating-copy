@@ -1,0 +1,49 @@
+/* E22 · Первый экран, второй вариант: текст слева, два телефона справа целиком, тень на полу, фон однотонный
+   Владелец 22.12: «второй вариант расположения сделай классический: слева заголовок, текст, CTA и юзеры, справа два телефона, не
+   размывать снизу и скрывать», «тень добавить на пол от них под углом», «фон однотонный верни при этом».
+   Вариант: в копии он включается переключателем «Первый экран» справа внизу; в исходник идёт один из двух.
+   Где: главная, первый экран.
+   Было: телефоны над заголовком, низ растворяется у заголовка; всё по центру; на фоне волны (E19).
+   Стало, от 1024 px:
+   • две колонки по ширине контента. Слева по левому краю: заголовок (7.1vw, от 76 до 104 px), текст, кнопка, плашка «App Store ·
+     флаги · in up to 150 countries». Справа — телефоны. Колонки выровнены по середине друг друга;
+   • поза телефонов — правка E24;
+   • телефоны видны целиком, без растворения. Размер — по меньшей из сторон: ширина колонки или высота окна минус 144 px;
+   • под парой — тень на полу: свет сверху слева спереди, тень уходит вправо и назад, мягче и бледнее с расстоянием. Она
+     считается от самих телефонов и поворачивается вместе с ними на входе и за курсором (phone3d/floor.js);
+   • фон ровный, --color-violet-100, без волн и градиента. Внизу он сходит в белый под началом следующего раздела, резкой границы
+     нет (владелец: «тут не нужно прям границы, размой»).
+   До 1024 px: то же друг под другом — текст по центру, ниже телефоны целиком.
+   Тексты и порядок слов прежние. Вход телефонов, вылет частей и лента — как в E16.
+   В исходнике: сетка на контейнере первого экрана; сцене телефонов передать режим «split» (в копии — data-ar-hero на <html>);
+   E19 в этом варианте не нужна. */
+[data-lm-page="home"] .ar-waves { display: none; }
+[data-lm-page="home"] .ar-stage { background: var(--color-violet-100); }
+[data-lm-page="home"] .ar-stage > .ar-stage-sky { background: var(--color-violet-100) !important; }
+/* телефоны целиком: без растворения снизу и без обрезки сценой */
+[data-lm-page="home"] .ar-scene > .ar3d-view { inset: -140px -50vw -140px; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+[data-lm-page="home"] .ar-scene > .ar3d-view::after { display: none; }
+[data-lm-page="home"] .ar-scene .ar3d-room { inset: 140px 50vw; }
+[data-lm-page="home"] .ar-stage .ar-display { margin-top: 0; }
+[data-lm-page="home"] main > .ar-stage { box-shadow: 0 1px 0 var(--color-violet-100); }   /* при дробном масштабе окна на стыке просвечивала светлая линия */
+/* граница с разделом ниже размыта: фон первого экрана сходит в белый под первыми 340 px раздела */
+[data-lm-page="home"] main > .ar-stage + section { background: linear-gradient(180deg, var(--color-violet-100) 0, color-mix(in srgb, var(--color-violet-100) 94%, transparent) 50px, color-mix(in srgb, var(--color-violet-100) 76%, transparent) 105px,
+  color-mix(in srgb, var(--color-violet-100) 50%, transparent) 165px, color-mix(in srgb, var(--color-violet-100) 24%, transparent) 225px, color-mix(in srgb, var(--color-violet-100) 6%, transparent) 285px, transparent 340px); }
+
+@media (min-width: 1024px) {
+  [data-lm-page="home"] .ar-stage { padding-top: 104px; padding-bottom: 40px; }
+  [data-lm-page="home"] .ar-stage > .text-center {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr); grid-template-rows: 1fr auto auto auto auto 1fr; column-gap: 24px; text-align: left; justify-items: start; }
+  [data-lm-page="home"] .ar-stage .ar-scene { grid-column: 2; grid-row: 1 / -1; width: 100%; height: clamp(560px, calc(100svh - 144px), 760px); }
+  [data-lm-page="home"] .ar-stage .ar-display { grid-column: 1; grid-row: 2; font-size: clamp(76px, 7.1vw, 104px); }
+  [data-lm-page="home"] .ar-stage .text-center > .ar-stage-copy { grid-column: 1; grid-row: 3; margin-left: 0; margin-right: 0; }
+  [data-lm-page="home"] .ar-stage .text-center > .ar-stage-copy.hero-cta { grid-row: 4; }
+  [data-lm-page="home"] .ar-stage .text-center > .ar-stage-copy.ar-store { grid-row: 5; }
+  [data-lm-page="home"] .ar-stage .ar-stage-copy > p { margin-inline: 0; text-align: left; }
+  [data-lm-page="home"] .ar-stage .ar-stage-copy.hero-cta { justify-content: flex-start; }
+}
+@media (max-width: 1023px) {   /* друг под другом: сначала текст, ниже телефоны целиком */
+  [data-lm-page="home"] .ar-stage > .text-center { display: flex; flex-direction: column; align-items: center; }
+  [data-lm-page="home"] .ar-stage .ar-scene { order: 9; width: 100%; max-width: 560px; height: auto; aspect-ratio: 18.8 / 21; margin-top: 8px; }
+  [data-lm-page="home"] .ar-stage { padding-bottom: 48px; }
+}

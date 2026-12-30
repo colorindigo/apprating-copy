@@ -1,0 +1,60 @@
+/* E13 · «How we get it done»: интерфейс в примере — все контролы одной высоты, без второго края, три слайда одной высоты без пустых полей (каталог: double-edge)
+   Где: главная, «How we get it done», пример справа — три слайда: «New campaign» (Set up), «Rating request» (Delivery),
+   карточка приложения с оценкой (Result).
+   Было → стало:
+   • высота контролов 33, 35, 37 и 39 px → 36 у всех: списки «Your app» и «United States», переключатель «From search /
+     Via direct link» (внутри 28), список «After install», кнопки «Launch campaign» / «Campaign running» и «Submit» /
+     «Submitted»; у кнопок кегль 13, как у остальных подписей интерфейса;
+   • у списка «After install» серая заливка и рамка сразу — второй край → белый, рамка как у «Your app» и «United States»:
+     все списки одного вида;
+   • «RATING ON» — моноширинная подпись капсом с разрядкой → «Rating on», шрифт сайта, без разрядки, как «Add-ons»
+     слева от неё;
+   • слайды «Rating request» и карточка приложения на 126 px ниже рамки и стояли по центру: сверху и снизу пустые поля,
+     и при смене шага белая карточка прыгала → у всех трёх одна высота, по самому высокому («New campaign»); у
+     «Rating request» заголовок вверху, строка «Rating sent…» внизу, приложение и звёзды — одной группой посередине, как
+     окно запроса оценки в iOS;
+     у карточки приложения полосы оценок раздвинуты на всю высоту;
+   • отступ внутри карточки 16 и 20 px → 20 у всех; скругление «Rating request» 44 → 22, как у двух других;
+   • второстепенный текст «Rating request» 15 px → 13, как в двух других слайдах; заголовок «Rating request» — 600,
+     как «New campaign».
+   Не менялись: тексты, цифры, порядок, цвета, анимация внутри слайдов, переход между шагами.
+   Решение владельца на rankforge 16.12.2026 (там E27 и E29): «внутри интерфейса всё проверь, а то вижу тень и бордер
+   сразу в элементе и в контролах, а тут кнопка старта крупнее, чем формы слева»; «нафига такой высокий блок, если все
+   три меньше, и тут дыры; и сделай, чтоб не прыгали графики при переключении».
+   В исходнике: правки — в компонентах трёх слайдов (классы Tailwind в разметке); «RATING ON» набрать как «Rating on» и
+   снять font-mono и tracking; у .ar-rail-visual вместо align-self: center — растяжение по высоте рамки. В разметке копии
+   текст подписи меняет парный скрипт E13-platform-mock.js. */
+
+/* контролы — 36 */
+[data-lm-page="home"] main .ar-rail-card .rounded-card.border-border-strong { height: 36px; padding-block: 0; }
+[data-lm-page="home"] main .ar-rail-card span.rounded-full.bg-bg-section.p-1 { height: 36px; align-items: stretch; }
+[data-lm-page="home"] main .ar-rail-card span.rounded-full.bg-bg-section.p-1 > span { display: flex; align-items: center; padding-block: 0; }
+[data-lm-page="home"] main .ar-rail-card span.rounded-card.border.bg-bg-section {
+  height: 36px; padding: 0 12px; background-color: var(--bg-card); border-color: var(--border-strong);
+}
+[data-lm-page="home"] main .ar-rail-card .border-t .rounded-card {
+  height: 36px; padding-block: 0; display: inline-flex; align-items: center; font-size: 13px; line-height: 1;
+}
+/* подпись «Rating on» */
+[data-lm-page="home"] main .ar-rail-card .font-mono { letter-spacing: 0; }
+
+/* «Rating request»: заголовок, кегль второстепенного текста, скругление */
+[data-lm-page="home"] main .ar-rail-card .rounded-panel { border-radius: 22px !important; padding: 20px; }
+[data-lm-page="home"] main .ar-rail-card .rounded-panel > div:first-child > .font-medium { font-weight: 600; }
+[data-lm-page="home"] main .ar-rail-card .rounded-panel .text-fg-muted { font-size: 13px; line-height: 1.45; }
+/* карточка приложения: отступ 20 */
+[data-lm-page="home"] main .ar-rail-card .grid.gap-3.rounded-card { padding: 20px; }
+
+/* три слайда одной высоты (большой экран: пример один, слайды стоят друг на друге) */
+[data-lm-page="home"] main .ar-rail-sticky .ar-rail-visual { align-self: stretch; display: flex; flex-direction: column; }
+[data-lm-page="home"] main .ar-rail-sticky .ar-rail-visual > div,
+[data-lm-page="home"] main .ar-rail-sticky .ar-rail-visual > div > div { flex: 1 1 auto; display: flex; flex-direction: column; }
+[data-lm-page="home"] main .ar-rail-sticky .ar-rail-visual > div > div:not(.tile-inner) > div { flex: 1 1 auto; }
+[data-lm-page="home"] main .ar-rail-sticky .ar-rail-card .rounded-panel { display: flex; flex-direction: column; }
+[data-lm-page="home"] main .ar-rail-sticky .ar-rail-card .rounded-panel > * { margin: 0; }
+[data-lm-page="home"] main .ar-rail-sticky .ar-rail-card .rounded-panel > :first-child { margin-bottom: auto; }
+[data-lm-page="home"] main .ar-rail-sticky .ar-rail-card .rounded-panel > :nth-child(3) { margin-top: 20px; }
+[data-lm-page="home"] main .ar-rail-sticky .ar-rail-card .rounded-panel > :last-child { margin-top: auto; }
+[data-lm-page="home"] main .ar-rail-sticky .ar-rail-card .grid.gap-3.rounded-card { display: flex; flex-direction: column; gap: 12px; }
+[data-lm-page="home"] main .ar-rail-sticky .ar-rail-card .grid.gap-3.rounded-card > .border-t { flex: 1 1 auto; display: flex; flex-direction: column; }
+[data-lm-page="home"] main .ar-rail-sticky .ar-rail-card .grid.gap-3.rounded-card > .border-t > .grid { flex: 1 1 auto; align-content: space-between; margin-top: 20px; }

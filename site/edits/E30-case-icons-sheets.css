@@ -1,0 +1,17 @@
+/* E30 · Иконки Use cases, вариант «Слои»
+   Владелец 22.12: «иконки пока не нравятся, давай другие варианты; можно в изометрии, как на appbooster, попробовать,
+   но вот такими слоями с переходами цветов».
+   Где: главная, раздел Use cases, три карточки. Меняется только картинка в левом верхнем углу; место, теги и заголовки — E26.
+   Варианты переключаются справа внизу, «Иконки»: Объём (E29) · Слои (E30) · Плитки (E31, по умолчанию) · Прежние (E26).
+   Общее: изометрия 30°, как у наград на appbooster.com; слои идут от бледного к насыщенному фиолетовому, на гранях мягкий
+   переход цвета; на фиолетовой карточке — белые слои.
+   «Слои» — силуэт лежит на полу и повторён пятью слоями: рупор и ракета поднимаются, звезда сходит по слоям вниз.
+   30.12: у каждой иконки две версии — фиолетовая для бледной карточки и белая (-on) для фиолетовой, под курсором (E27).
+   В исходнике: edits/icons/iso-sheets-ads.svg, -rating.svg, -launch.svg и те же с -on — цветные svg, маска из E26 не нужна. */
+[data-lm-page="home"] .ar-swipe:has(.ar-tile-tags) .ar-tile { --ic: 96px; }
+[data-lm-page="home"] .ar-swipe:has(.ar-tile-tags) .ar-tile::before { margin: -4px 0 0 -2px; background: var(--ic-iso) left bottom / contain no-repeat; -webkit-mask: none; mask: none; }
+[data-lm-page="home"] .ar-swipe:has(.ar-tile-tags) .ar-tile-accent::before { background-image: var(--ic-iso-on); }
+[data-lm-page="home"] .ar-swipe:has(.ar-tile-tags) > :nth-child(1) { --ic-iso: url("icons/iso-sheets-ads.svg"); --ic-iso-on: url("icons/iso-sheets-ads-on.svg"); }
+[data-lm-page="home"] .ar-swipe:has(.ar-tile-tags) > :nth-child(2) { --ic-iso: url("icons/iso-sheets-rating.svg"); --ic-iso-on: url("icons/iso-sheets-rating-on.svg"); }
+[data-lm-page="home"] .ar-swipe:has(.ar-tile-tags) > :nth-child(3) { --ic-iso: url("icons/iso-sheets-launch.svg"); --ic-iso-on: url("icons/iso-sheets-launch-on.svg"); }
+@media (max-width: 767px) { [data-lm-page="home"] .ar-swipe:has(.ar-tile-tags) .ar-tile { --ic: 76px; } }

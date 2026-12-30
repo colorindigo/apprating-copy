@@ -1,0 +1,71 @@
+/* E03 · Кнопки при наведении: звезда из-под курсора раскрывается на всю кнопку
+   Владелец 22.12: «нужно кнопки как-то иначе анимировать, не как на прошлом сайте, а то всё одинаковое будет». Прежний ход
+   (заливка ↔ контур, надпись перекатывается) остаётся на lovemobile и rankforge.
+   Источники: Framer Marketplace — Wave Reveal Button, Dot Button, Motion Fill Button, Shift Button, Magnetic Lean Button;
+   60fps.design — нажатие кнопок в приложениях iOS; LottieFiles — кнопки со звездой. Код свой, чужие файлы не взяты.
+   Сейчас в правке пять механик на выбор, их сравнение — /edits/_buttons.html; после выбора остаётся одна.
+   Где: главная, все кнопки:
+   • шапка — «Grow my app»;
+   • первый экран — «Grow my app»;
+   • «Three situations…» — «I buy ads», «I got bad review», «My app just launched»;
+   • «Our managers» — «Grow my app», «Book a demo»;
+   • финальный блок — «Grow my app»;
+   • «OK» в баннере куки.
+   Было: фиолетовая — прозрачность 0.85 за 0.15 с; светлая «Book a demo» — смена фона за 0.15 с.
+   Стало, при наведении:
+   • под курсором выскакивает звезда в половину высоты кнопки (0.34 с) и раскрывается на всю кнопку (0.41 с);
+   • цвет надписи и стрелки меняется ровно по краю звезды: под ней лежит вторая копия надписи;
+   • курсор ушёл — звезда сворачивается в точке, где он вышел (0.62 с).
+   Цвет звезды: navy с белой надписью; на тёмном фоне белый с надписью navy. Фокус с клавиатуры — то же из середины кнопки.
+   Кривые — пара владельца: наведение cubic-bezier(0.72, 0, 0, 1), уход cubic-bezier(1, 0, 0.28, 1).
+   В исходнике: компонент Button рисует слой заливки, надпись со стрелкой и поверх — их копию aria-hidden на заливке
+   наведения; копию открывает clip-path: polygon(). */
+:root {
+  --ar-in: cubic-bezier(0.72, 0, 0, 1);
+  --ar-out: cubic-bezier(1, 0, 0.28, 1);
+}
+.arB { position: relative; isolation: isolate; opacity: 1 !important; }
+.arB:not(.arB--read) { background-color: transparent !important; transition: none !important; }   /* заливку рисует слой .arB__fill */
+.arB.arB--read, .arB.arB--read *, .arB.arB--still, .arB.arB--still * { transition: none !important; }
+.arB__fill, .arB__hot, .arB__edge { position: absolute; inset: 0; border-radius: inherit; corner-shape: inherit; pointer-events: none; }
+.arB__fill { z-index: 0; background: var(--arF); }
+.arB > .arB__g, .arB > .arB__ar { position: relative; z-index: 1; }
+.arB__g { white-space: nowrap; }
+.arB__ar { display: block; flex: none; line-height: 0; }
+/* копия надписи на заливке наведения: те же отступы и шаг, что у кнопки */
+.arB__hot { z-index: 2; display: flex; align-items: center; justify-content: center; gap: inherit; padding: inherit; background: var(--arHF); color: var(--arHL); clip-path: circle(0px at 50% 50%); }
+.arB--star, .arB--lean { overflow: hidden; }
+
+/* рейтинг: надпись приподнимается, под ней по одной загораются пять звёзд */
+.arB--rate > .arB__g, .arB--rate > .arB__ar { transition: transform 0.4s var(--ar-out); }
+.arB--rate.is-h > .arB__g, .arB--rate.is-h > .arB__ar { transform: translateY(-0.52em); transition-timing-function: var(--ar-in); }
+.arB__st { position: absolute; z-index: 1; left: 50%; top: calc(50% + 0.36em); display: flex; gap: 0.16em; transform: translateX(-50%); color: var(--arS); font-size: inherit; pointer-events: none; }
+.arB__st svg { width: 0.8em; height: 0.8em; opacity: 0; transform: translateY(0.5em) scale(0.2) rotate(-72deg); transition: transform 0.3s var(--ar-out), opacity 0.2s var(--ar-out); }
+.arB.is-h > .arB__st svg { opacity: 1; transform: none; transition: transform 0.42s var(--ar-in), opacity 0.2s var(--ar-in); }
+.arB.is-h > .arB__st svg:nth-child(2) { transition-delay: 0.05s; } .arB.is-h > .arB__st svg:nth-child(3) { transition-delay: 0.1s; }
+.arB.is-h > .arB__st svg:nth-child(4) { transition-delay: 0.15s; } .arB.is-h > .arB__st svg:nth-child(5) { transition-delay: 0.2s; }
+
+/* отскок: кнопка наклоняется и отъезжает, из-за неё выкатывается кружок со стрелкой */
+.arB--jump > .arB__fill, .arB--jump > .arB__g { transition: transform 0.5s var(--ar-out); }
+.arB--jump > .arB__ar { transition: transform 0.5s var(--ar-out), opacity 0.25s var(--ar-out); }
+.arB--jump.is-h > .arB__fill, .arB--jump.is-h > .arB__g { transform: translateX(-0.9em) rotate(-4deg); transition-timing-function: var(--ar-in); }
+.arB--jump.is-h > .arB__ar { transform: translateX(-0.9em); opacity: 0; transition-timing-function: var(--ar-in); }
+.arB--jump.is-h > .arB__g:not(:last-child) { transform: translateX(-0.1em) rotate(-4deg); }
+.arB__disc { position: absolute; z-index: -1; right: 0; top: 0; height: 100%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--arHF); color: var(--arHL); transform: rotate(-180deg) scale(0.9); transition: transform 0.5s var(--ar-out); pointer-events: none; }
+.arB__disc svg { width: 1.15em; height: 1.15em; }
+.arB--jump.is-h > .arB__disc { transform: translateX(72%) rotate(0deg); transition-timing-function: var(--ar-in); }
+
+/* магнит: сдвиг кнопки и надписи считает скрипт */
+.arB--lean { transform: translate(var(--mx, 0), var(--my, 0)); }
+.arB--lean .arB__g, .arB--lean .arB__ar { transform: translate(calc(var(--mx, 0px) * 0.55), calc(var(--my, 0px) * 0.55)); }
+
+/* клавиша: верх приподнимается и показывает грань, нажатие вдавливает его до упора */
+.arB__edge { z-index: 0; background: var(--arE); opacity: 0; transition: opacity 0.05s 0.25s; }   /* в покое грань скрыта: иначе по краю светлой кнопки виден волосок */
+.arB--key.is-h > .arB__edge { opacity: 1; transition-delay: 0s; }
+.arB--key > .arB__fill, .arB--key > .arB__g, .arB--key > .arB__ar { transition: transform 0.3s var(--ar-out); }
+.arB--key.is-h > .arB__fill, .arB--key.is-h > .arB__g, .arB--key.is-h > .arB__ar { transform: translateY(-6px); transition-timing-function: var(--ar-in); }
+.arB--key.is-h:active > .arB__fill, .arB--key.is-h:active > .arB__g, .arB--key.is-h:active > .arB__ar { transform: translateY(-1px); transition-duration: 0.09s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .arB, .arB * { transition-duration: 0.01s !important; transition-delay: 0s !important; }
+}

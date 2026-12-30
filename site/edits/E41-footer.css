@@ -1,0 +1,60 @@
+/* E41 · Подвал, вариант «Белый со звёздами»: карта разделов, огромное название и свет за курсором
+   Владелец 24.12, к скриншоту подвала: «футер вяленький, давай как тут https://td-moro.framer.website/»; следом: «футер белый, и наезд сверху плашки
+   прошлого раздела не нужно делать, пусть просто футер идёт за ним». Устройство и числа сняты с примера, цвета — свои.
+   Где: главная, подвал.
+   Было: логотип, строка описания, тонкая линия, копирайт и ссылки мелким рядом; остальное пусто.
+   Стало (в скобках — как в примере):
+   • фон белый, подвал идёт сразу за финальным блоком, вместе со страницей (в примере блок выше наезжает на подвал — не берём);
+   • три равные колонки: логотип с описанием · карта разделов в два столбца · копирайт и документы (так же; вместо подписки на рассылку, которой у
+     нас нет, — логотип и описание, вместо соцсетей — вторая половина разделов). Разделы те же, что в меню шапки, ведут туда же;
+   • ссылка раздела под мышью прокручивается вверх, снизу приходит фиолетовая копия (в примере копия того же цвета);
+   • во всю ширину — слово APPRATING из логотипа, стоит на нижнем крае (так же). Слово бледно-фиолетовое: белое на белом не читалось бы;
+   • под ним россыпь мелких звёзд, как на кнопке: 7 px, шаг 14 px, ряды со сдвигом на полшага, сверху растворяется (в примере — точки 1.6 px с шагом
+     5 px; владелец: «точки под лого можно заменить на мелкие звёзды»). По ней ходит мягкое фиолетовое пятно света 2000 px, идёт за курсором (так же).
+     Отличие: в примере без мыши света нет, у нас пятно стоит по центру слова и проявляется вместе с подвалом — поэтому он живой и на телефоне.
+   Тексты и ссылки — как на проде; новая одна строка — подпись «Site map» (слово из примера).
+   При «уменьшить движение» свет стоит по центру.
+   В исходнике: компонент подвала. Свет — edits/E41-footer.js. */
+[data-lm-page="home"] body footer.arU {
+  position: relative; overflow: hidden; overflow: clip; padding: 0; border: 0; background: var(--color-white-000); --navy: var(--color-navy-500);
+}
+[data-lm-page="home"] body footer.arU > .mx-auto { display: none; }
+.arU__in { position: relative; padding-top: 24px; }
+.arU__cols { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 77rem; margin: 0 auto; padding-inline: 40px; }
+.arU__cols p, .arU__cols a { margin: 0; font-size: 14px; line-height: 26px; color: color-mix(in srgb, var(--navy) 66%, transparent); text-decoration: none; }
+.arU__about img { display: block; }
+.arU__about p { margin-top: 16px; line-height: 22px; max-width: 30ch; }
+.arU__map { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 56px; row-gap: 4px; }
+.arU__map > p { grid-column: 1 / -1; }
+.arU__map ul, .arU__legal ul { list-style: none; margin: 0; padding: 0; }
+.arU__map li + li { margin-top: 12px; }
+.arU__map a { display: block; overflow: hidden; overflow: clip; height: 26px; font-size: 20px; font-weight: 600; letter-spacing: -.02em; color: var(--navy); }
+.arU__map a span { display: block; transition: transform .35s cubic-bezier(1, 0, 0.28, 1); }
+.arU__map a span::after { content: attr(data-t); display: block; margin-top: 4px; color: var(--color-violet-500); }
+.arU__legal ul { margin-top: 20px; }
+.arU__legal li:last-child a { display: block; line-height: 20px; padding-top: 3px; max-width: 36ch; text-wrap: balance; }
+.arU__cols a:focus-visible { outline: 2px solid var(--color-violet-500); outline-offset: 3px; border-radius: 4px; }
+@media (hover: hover) {
+  .arU__map a:hover span { transform: translateY(-30px); transition: transform .5s cubic-bezier(0.72, 0, 0, 1); }
+  .arU__legal a:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+.arU__word { position: relative; z-index: 1; display: block; width: calc(100% - 48px); height: auto; margin: 0 24px -2px; padding-top: 120px; box-sizing: content-box; fill: color-mix(in srgb, var(--color-violet-100) 62%, #fff); pointer-events: none; }
+.arU__dots {
+  position: absolute; inset: 0; overflow: hidden; background: #fff; pointer-events: none;
+  -webkit-mask: url(icons/star-tile.svg) 50% 100% / 14px 14px, linear-gradient(transparent 0%, rgba(0, 0, 0, .01) 30%, #000 100%);
+  -webkit-mask-composite: source-in; mask: url(icons/star-tile.svg) 50% 100% / 14px 14px, linear-gradient(transparent 0%, rgba(0, 0, 0, .01) 30%, #000 100%); mask-composite: intersect;
+}
+/* пятно 2000 px: слой 500 px, увеличенный вчетверо, — мягкому свету хватает */
+.arU__dots i {
+  position: absolute; left: -250px; top: -250px; width: 500px; height: 500px; opacity: 0; will-change: transform, opacity;
+  background: radial-gradient(closest-side, var(--color-violet-500) 0%, color-mix(in srgb, var(--color-violet-500) 91%, transparent) 14%, color-mix(in srgb, var(--color-violet-500) 64%, transparent) 28%, color-mix(in srgb, var(--color-violet-500) 36%, transparent) 43%, color-mix(in srgb, var(--color-violet-500) 14%, transparent) 64%, transparent 100%);
+}
+@media (max-width: 1023px) { .arU__cols { column-gap: 24px; } .arU__map { column-gap: 32px; } }
+@media (max-width: 767px) {
+  .arU__in { padding-top: 8px; }
+  .arU__dots { top: auto; height: 260px; }
+  .arU__cols { grid-template-columns: minmax(0, 1fr); row-gap: 48px; padding-inline: 24px; }
+  .arU__map { grid-template-columns: 1fr 1fr; column-gap: 0; }
+  .arU__word { width: calc(100% - 32px); margin-inline: 16px; padding-top: 88px; }
+}
+@media (prefers-reduced-motion: reduce) { .arU__map a span { transition: none; } }

@@ -1,0 +1,23 @@
+/* E31 · Иконки Use cases, вариант «Плитки»
+   Владелец 22.12: «иконки пока не нравятся, давай другие варианты; можно в изометрии, как на appbooster, попробовать,
+   но вот такими слоями с переходами цветов».
+   Где: главная, раздел Use cases, три карточки. Меняется только картинка в левом верхнем углу; место, теги и заголовки — E26.
+   Варианты переключаются справа внизу, «Иконки»: Объём (E29) · Слои (E30) · Плитки (E31, по умолчанию) · Прежние (E26).
+   Общее: изометрия 30°, как у наград на appbooster.com; слои идут от бледного к насыщенному фиолетовому, на гранях мягкий
+   переход цвета; на фиолетовой карточке — белые слои.
+   «Плитки» — стопка плиток-иконок приложения, знак на верхней. Владелец: «у иконок чуть длиннее, уходящие в фейд совсем» — в стопке
+   семь плиток вместо четырёх, каждая следующая бледнее, нижняя почти сливается с карточкой. Тон слоёв посчитан от цвета карточек
+   #8c54e5 и #f6f3fb: поменяется цвет карточки — пересобрать svg (tools/icons/soft.py).
+   29.12, владелец: «тут тоньше линии у иконок и нежнее переход» — плиток тринадцать вместо семи, каждая втрое тоньше (2 вместо 6.5), знак на верхней
+   тоже тоньше; цвет от верхней плитки к карточке идёт непрерывно, без скачка после первой. Высота стопки прежняя.
+   Третья карточка — знак Play вместо ракеты (владелец 23.12: «иконка ракеты убогая», «что ещё можно за запуск
+   поставить не из ракет»; из шести знаков он выбрал Play).
+   30.12: у каждой иконки две версии — фиолетовая для бледной карточки и белая (-on) для фиолетовой, под курсором (E27).
+   В исходнике: edits/icons/iso-tiles-ads.svg, -rating.svg, -launch.svg и те же с -on — цветные svg, маска из E26 не нужна. */
+[data-lm-page="home"] .ar-swipe:has(.ar-tile-tags) .ar-tile { --ic: 100px; }
+[data-lm-page="home"] .ar-swipe:has(.ar-tile-tags) .ar-tile::before { height: calc(var(--ic) * 116 / 96); margin: -8px 0 -10px -2px; background: var(--ic-iso) left bottom / contain no-repeat; -webkit-mask: none; mask: none; }
+[data-lm-page="home"] .ar-swipe:has(.ar-tile-tags) .ar-tile-accent::before { background-image: var(--ic-iso-on); }
+[data-lm-page="home"] .ar-swipe:has(.ar-tile-tags) > :nth-child(1) { --ic-iso: url("icons/iso-tiles-ads.svg"); --ic-iso-on: url("icons/iso-tiles-ads-on.svg"); }
+[data-lm-page="home"] .ar-swipe:has(.ar-tile-tags) > :nth-child(2) { --ic-iso: url("icons/iso-tiles-rating.svg"); --ic-iso-on: url("icons/iso-tiles-rating-on.svg"); }
+[data-lm-page="home"] .ar-swipe:has(.ar-tile-tags) > :nth-child(3) { --ic-iso: url("icons/iso-tiles-launch.svg"); --ic-iso-on: url("icons/iso-tiles-launch-on.svg"); }
+@media (max-width: 767px) { [data-lm-page="home"] .ar-swipe:has(.ar-tile-tags) .ar-tile { --ic: 78px; } }

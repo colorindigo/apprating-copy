@@ -1,0 +1,56 @@
+/* E03 · Кнопки при наведении: звезда из-под курсора раскрывается на всю кнопку, кнопка чуть подрастает
+   Владелец 22.12: «нужно кнопки как-то иначе анимировать, не как на прошлом сайте, а то всё одинаковое будет». Прежний ход
+   (заливка ↔ контур, надпись перекатывается) остаётся на lovemobile и rankforge.
+   Из пяти вариантов он выбрал звезду: «звезда прикольная, но нужно размер менять чуть у кнопки, и задержка какая-то, когда
+   звезда проявляется» — кнопка подрастает, ход звезды непрерывный. Приём заливки — Framer Marketplace, Wave Reveal Button и
+   Dot Button; код свой.
+   Где: главная, все кнопки:
+   • шапка — «Grow my app»;
+   • первый экран — «Grow my app»;
+   • «Three situations…» — «I buy ads», «I got bad review», «My app just launched»;
+   • «Our managers» — «Grow my app», «Book a demo»;
+   • финальный блок — «Grow my app»;
+   • «OK» в баннере куки.
+   Было: фиолетовая — прозрачность 0.85 за 0.15 с; светлая «Book a demo» — смена фона за 0.15 с.
+   Стало, при наведении:
+   • под курсором сразу видна звезда (радиус 0.2 высоты кнопки) и одним ходом за 0.45 с раскрывается на всю кнопку;
+   • углы звезды скруглены (владелец: «звезда должна быть скруглена на углах») на всём ходу: лучи на 0.14 её радиуса,
+     впадины на 0.1 — форма звезды из раздела «How we get it done»;
+   • кнопка вырастает на 5 % (0.4 с), соседи не сдвигаются;
+   • цвет надписи и стрелки меняется ровно по краю звезды: под ней лежит вторая копия надписи;
+   • стрелка уезжает вправо за край, надпись сдвигается на её место, новая стрелка входит слева; курсор ушёл — всё обратно
+     (владелец: «на всех кнопках, где есть анимация и стрелка, при ховере стрелка уезжала вправо, текст тоже, а новая стрелка
+     появлялась слева у текста, и обратно»). Ширина кнопки не меняется;
+   • курсор ушёл — звезда за 0.32 с сворачивается в точке, где он вышел, кнопка возвращается к своему размеру.
+   Цвет звезды: navy с белой надписью; на тёмном фоне белый с надписью navy. Фокус с клавиатуры — то же из середины кнопки.
+   Кривые — пара владельца: наведение cubic-bezier(0.72, 0, 0, 1), уход cubic-bezier(1, 0, 0.28, 1).
+   В исходнике: компонент Button рисует слой заливки, надпись со стрелкой и поверх — их копию aria-hidden на заливке
+   наведения; копию открывает clip-path: polygon(). */
+:root {
+  --ar-in: cubic-bezier(0.72, 0, 0, 1);
+  --ar-out: cubic-bezier(1, 0, 0.28, 1);
+}
+.arB { position: relative; isolation: isolate; opacity: 1 !important; }
+.arB:not(.arB--read) { background-color: transparent !important; transition: transform 0.4s var(--ar-out) !important; }
+.arB.is-h { transform: scale(1.05); transition-timing-function: var(--ar-in) !important; }   /* заливку рисует слой .arB__fill */
+.arB.arB--read, .arB.arB--read *, .arB.arB--still, .arB.arB--still * { transition: none !important; }
+.arB__fill, .arB__hot, .arB__edge { position: absolute; inset: 0; border-radius: inherit; corner-shape: inherit; pointer-events: none; }
+.arB__fill { z-index: 0; background: var(--arF); }
+.arB > .arB__g, .arB > .arB__ar { position: relative; z-index: 1; }
+.arB__g { white-space: nowrap; }
+.arB__ar { display: block; flex: none; line-height: 0; }
+/* стрелка: при наведении уезжает за правый край, надпись сдвигается на её место, новая входит слева; ушёл курсор — обратный ход */
+.arB__al { position: absolute; top: 50%; right: calc(100% + var(--arG, 8px)); display: block; line-height: 0; translate: 0 -50%; transform: translateX(calc(-1 * var(--arP, 40px))); }
+.arB__g { position: relative; }
+.arB :is(.arB__g, .arB__ar, .arB__al) { transition: transform 0.42s var(--ar-out) -0.08s; }
+.arB.is-h :is(.arB__g, .arB__ar, .arB__al) { transition: transform 0.5s var(--ar-in) -0.05s; }
+.arB.is-h .arB__g { transform: translateX(var(--arD, 0)); }
+.arB.is-h .arB__ar { transform: translateX(var(--arP, 0)); }
+.arB.is-h .arB__al { transform: none; }
+/* копия надписи на заливке наведения: те же отступы и шаг, что у кнопки */
+.arB__hot { z-index: 2; display: flex; align-items: center; justify-content: center; gap: inherit; padding: inherit; background: var(--arHF); color: var(--arHL); clip-path: circle(0px at 50% 50%); }
+.arB { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .arB, .arB * { transition-duration: 0.01s !important; transition-delay: 0s !important; }
+}

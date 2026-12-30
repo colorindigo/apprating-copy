@@ -1,0 +1,17 @@
+/* E48 · Process: панель примера без светлой подложки; на светлом фоне — тень, как у панели Impact
+   Владелец 30.12, к скриншоту панели «New campaign»: «тут тоже убрать и сделать тень или свечение, но не сильное, относительно как на белом делали»;
+   к версии с фиолетовым свечением на тёмном: «свечение не делаем, а только чтоб на светлом фоне была тень, как на втором похожем блоке».
+   Второй похожий блок — панель Impact (E45).
+   Где: главная, раздел Process, белая панель с примером у каждого из трёх шагов, на телефоне тоже.
+   Было: белая панель лежит на светлой подложке 24 px (--color-lavender-100).
+   Стало: подложка белая, вместе с панелью это одна плашка; ширина и место прежние, высота 403 px вместо 427, содержимое стоит в 32 px от края.
+   На тёмном фоне ни тени, ни свечения. Пока фон светлый — на входе в раздел и на выходе из него (E39) — под панелью тень Impact: вниз 48 px,
+   размытие 160 px, --ar-shadow 19 %, на телефоне 30 и 100. Она уходит вместе с потемнением фона: сила — 19 % × (1 − доля хода --gP).
+   Исключение из E04 (карточки без тени, там box-shadow: none !important) — по слову владельца.
+   В исходнике: у .ar-rail-card-in фон --color-white-000 и отступ 12 px вместо 24, у .ar-rail-card box-shadow. */
+[data-lm-page="home"] main .ar-rail-card { box-shadow: 0 48px 160px color-mix(in srgb, var(--ar-shadow) calc((1 - var(--gP, 1)) * 19%), transparent) !important; }
+[data-lm-page="home"] main .ar-rail-card .ar-rail-card-in { background: var(--color-white-000); padding: 12px; }
+@media (max-width: 767px) {
+  [data-lm-page="home"] main .ar-rail-card { box-shadow: 0 30px 100px color-mix(in srgb, var(--ar-shadow) calc((1 - var(--gP, 1)) * 19%), transparent) !important; }
+  [data-lm-page="home"] main .ar-rail-card .ar-rail-card-in { padding: 4px; }
+}

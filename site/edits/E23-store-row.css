@@ -1,0 +1,9 @@
+/* E23 · Первый экран: строка «App Store · флаги · in up to 150 countries» без подложки
+   Владелец 22.12: «это просто без подложки».
+   Где: главная, первый экран, под кнопкой.
+   Было: белая полупрозрачная плашка со скруглением 999 px, рамкой 1 px и отступами 8 / 16 / 8 / 18.
+   Стало: просто строка на фоне; слева она стоит по краю текста и кнопки. Кольца между флагами — в тон фона, а не белые.
+   Текст, флаги и разделитель прежние.
+   В исходнике: у .ar-store убрать background, border и padding; у .ar-flag кольцо — var(--color-violet-100). */
+[data-lm-page="home"] .ar-stage .ar-store { background: none; border-color: transparent; border-width: 0; padding: 0; }
+[data-lm-page="home"] .ar-stage .ar-store .ar-flag { box-shadow: 0 0 0 2px var(--color-violet-100); }

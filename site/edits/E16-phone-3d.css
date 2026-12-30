@@ -1,0 +1,232 @@
+/* E16 · Первый экран: два 3D-телефона, части экранов вылетают в перспективе, отзывы приходят прямо в телефон
+   Владелец 22.12.2026: «тут заменяем телефон на наш 3d который реагирует на курсор и стоит немного под углом, как
+   телефоны, которые мы делали для WW»; затем: «давай сделаем, чтоб всё в телефоне и показывалось, а некоторые части как бы
+   вылетали в перспективе из него, новые отзывы прям там проявлять, чтоб старые уходили вниз»; «может, также 2 телефона
+   сделаем: на первом будет полное ASO приложения со скринами первыми, а справа под углом это с рейтингом и отзывами».
+   Где: главная, первый экран — всё над заголовком «Stop losing installs».
+   Было: один плоский телефон (iphone-frame.webp) и вокруг него отдельные плашки: лента стран слева, «Average rating 4.6»
+   и «New ratings» справа, две бледные плашки позади.
+   Стало:
+   • 30.12 экраны поменяны местами (владелец: «нам важно, чтоб были рейтинги и отзывы, а потом саму апку»): рейтинг и отзывы — на левом, переднем
+     телефоне, страница приложения — на правом;
+   • два телефона — наша 3D-модель (three.js). В варианте «По центру» они в одной позе, параллельно: повороты −0.06 / −0.26 /
+     −0.18 рад по x / y / z, места и перспектива — от пары на wise-wolves.com, правый поднят на пол-единицы. В варианте «Текст
+     слева» поза другая — см. E22;
+   • корпус — серый титан по картинке владельца («повтори текстуру, цвет и блики материала корпуса»), тон серого чуть уведён в
+     фиолетовый («тонируй серый цвет корпуса чуть в фиолетовый, прям чуть, чтоб грязным не выглядел»: 8 % --color-violet-500 при
+     той же яркости). Светлая фаска вокруг экрана, светлое окно на левом боку, антенны, кнопки, динамик и разъём снизу. Блик
+     едет вдоль бока, когда телефон поворачивается. Рамка вокруг экрана, вырез камеры и рамки телефонов на скриншотах — #1F2126;
+   • скриншоты светлые (владелец: «первый светлый, а второй скрин белый»): первый — от --color-violet-100 к #CBB2F3, второй — белый, его край держит тень; надписи #0D093A;
+   • правый — страница приложения: значок, «Your app: VPN», «Browse free. Stay private.», Get, сразу под ними скриншоты. Она живая, всё по
+     очереди: Get нажимается, сжимается в кружок, кольцо крутится и заполняется, внутри квадрат «стоп», потом кнопка раскрывается в
+     Open — ход кнопки App Store; затем на первом скриншоте включается, 4.3 с работает и выключается кнопка VPN (ход — ниже);
+     справа вкатывается звезда с кнопок сайта, стирает Open и собирает кнопку в круг, катится обратно и открывает Get (владелец:
+     «превращается в круг сбоку слева, а не по центру», «переход обратно в Get интересней»). Круг около 15 с (владелец: «на первом нужно показать работу… включается, анимируется, а далее выключается и гаснет»,
+     «чередуется с тем, что есть кнопка Get, и она нажимается и превращается в скачивание»);
+   • кнопка VPN (25.12, «классную анимацию… а то вялая»; звезда из неё убрана: «не нужно там звезда совсем и её формы»): нажалась — вокруг
+     неё за 1.1 с заполняется кольцо, значок замыкается в круг, подпись «Connecting…»; кольцо закрылось — кнопка сжимается, и цвет кругом
+     заливает экран: он становится фиолетовым, кнопка — белой, от неё один раз расходится светлое кольцо, подпись «Connected». Пока включено,
+     кнопка дышит вместе со светом под ней, по кольцу идёт блик. Выключили — цвет стягивается обратно под кнопку. Вперёд
+     cubic-bezier(0.72, 0, 0, 1), назад (1, 0, 0.28, 1);
+   • второй скриншот — список стран «Your choice of locations»; строка Germany бледно-сиреневая и приподнята: сдвинута вверх и влево, как всё
+     поднятое в этой перспективе (25.12: «должна выше строки, а не ниже по проекции», «не надо так сильно выделять, а то спорит с первым скрином»); стоит неподвижно («страны не нужно показывать
+     анимированно»). Почему список: из 20 популярных VPN в App Store США у 10 на втором скриншоте выбор страны, а кнопка включения уже
+     есть на первом. Верх второго скриншота ниже верха первого;
+   • левый — «Ratings & Reviews»: рейтинг растёт с 3.9 до 4.6 вместе с «New ratings», под ним лента отзывов. Новый раз в 3 с
+     прилетает к зрителю над экраном, прежний опускается в список, остальные уходят вниз;
+   • из экранов вылетают: оба скриншота (владелец: «второй скрин тоже чтоб выезжал из экрана, чтоб дыра между двумя
+     экранами не была», потом: «второй слайд ниже, к экрану ближе») — первый на 88 pt, второй на 26; 24.12: «сдвинь выше и дальше от второго, чтоб он немного выпирал за
+     грань телефона» — первый выступает влево, в просвет между телефонами (в позе «Параллельно» просвета нет, там он у края экрана); значок и Get; блок рейтинга и новый отзыв — он выступает за левый край. Они стоят в той же
+     перспективе (translateZ от 26 до 116 pt) и сдвигаются вместе с телефоном;
+   • плашек вокруг телефонов больше нет: их содержимое теперь в левом экране;
+   • пара наклоняется за курсором: до 0.12 рад вбок и 0.07 рад вверх-вниз; курсор ушёл — вернулась. На тач-экранах стоит;
+   • вход — облёт камеры, а не выезд сбоку (владелец: «когда происходит поворот камеры на телефоне, мы видим, что за ним ещё
+     один, и он от него отъезжает при повороте ракурса»). Телефон с отзывами стоит анфас; с 0.25 с камера за 1.3 с
+     обходит его сбоку (49°), и видно, что вплотную за ним второй; с 1.1 с за 1.8 с она идёт к рабочему ракурсу, и на этом
+     повороте второй отъезжает вправо. С 2-й секунды части вылетают из экранов. Кривая везде cubic-bezier(0.72, 0, 0, 1).
+     При «меньше движения» — сразу готовый вид, лента стоит;
+   • тени под плашками и вылетевшими частями слабые и широкие (владелец: «слабже… и чуть сильнее размыть», «тени ещё размой
+     и убавь»; 24.12: «размывать чуть больше, но по игреку смещать ниже» — его образец для объекта 896 × 580: Y 60, размытие 200).
+     Теперь тень одна, сдвиг вниз всегда 0.3 размытия, как в образце: у вылетевших карточек — Y 48, размытие 160, 17 %, в тон
+     --ar-shadow; у карточек в списке — Y 10, размытие 34, 8 %.
+     Под скриншотами приложения — Y 42, размытие 140, 22 %; под значком — Y 24, размытие 80, 22 %;
+   • правки 24.12: чёрная рамка вокруг экрана одной толщины и на изгибе (контур экрана повторяет кромку корпуса, экран лежит в её
+     плоскости); часы, связь и батарея — по центру выреза камеры; цифры рейтинга — системный SF Pro, как в App Store
+     (25.12, было скруглённое начертание);
+   • сами по себе телефоны не качаются (E08). Высота сцены и место заголовка прежние. Телефоны плотные, фон сквозь них не виден; в «По центру»
+     у заголовка поверх них лежит градиент в тон фона за текстом: белый на белом, сиреневый на волнах (--ar-veil).
+   Тексты: имя, подзаголовок и категория — из данных сайта (youName, youSubtitle, category для vpn). Подписи отзывов и
+   скриншотов взяты из прежнего экрана (Review Summary и отзыв mara.k), остальные («I like the choice of locations», «Free plan needs more servers»,
+   «Holds the connection», «Switched from my old VPN») — пересказ оттуда же. Написаны заново: «Your choice of locations», «Search», «Not connected», «Connecting…», «Connected». В ленте 7 отзывов; под живыми — страны из списка сайта.
+   Больше не показываются: абзац Review Summary, «Most Helpful Reviews» с ответом разработчика, «Tap to Rate» и нижнее меню.
+   В исходнике: three.js 0.186 из npm (в копии лежит рядом; в scene.js два импорта из ./vendor заменить на three и
+   three/addons/loaders/GLTFLoader.js). phone3d/scene.js — готовый модуль, mount(элемент .ar-scene) → { destroy };
+   phone3d/screens.js — вёрстка экранов, её лучше сделать компонентами; phone3d/vpn.js — кнопка VPN, отдельный модуль без зависимостей. В копии данные читаются из прежних блоков: ленты
+   RatingFeed и состояний RatingStorePage — в исходнике передать их в экраны напрямую, а прежние плашки убрать из разметки.
+   Подключать динамическим импортом сразу после гидратации: до первого кадра место телефона пустое, если WebGL нет —
+   показывается прежний плоский телефон с плашками. Каждый телефон рисуется в свой слой: передний закрывает экран заднего.
+   phone.glb — 224 КБ (сжатая при отдаче — 101 КБ); металл — шейдер phone3d/metal.js, картинок ему не нужно. Курсор стоит — сцена не рисуется. */
+.ar-scene:not(.ar3d-no) > .ar-phone,
+.ar-scene:not(.ar3d-no) > .ar-feed,
+.ar-scene:not(.ar3d-no) > .ar-float,
+.ar-scene:not(.ar3d-no) > .ar-ghost,
+.ar-scene:not(.ar3d-no) .ar-phone .isolate + div { visibility: hidden; }
+/* слой пары — во всю ширину окна. Телефоны плотные, с чёткими краями, фон сквозь них не виден: у верха заголовка они уходят в ровный
+   цвет фона (--ar-veil: белый, у волн E19 — их средний тон на этой высоте), и только ровное пятно, уже за заголовком, сходит на нет.
+   Заголовок заходит на сцену на clamp(72px, 13vw, 190px) — тот же отступ, что у .ar-stage .ar-display */
+.ar3d-view { --h1: calc(100% - clamp(72px, 13vw, 190px)); position: absolute; inset: -140px -50vw 0; z-index: 4; pointer-events: none; opacity: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(var(--h1) + 50px), transparent 100%); mask-image: linear-gradient(180deg, #000 calc(var(--h1) + 50px), transparent 100%); }
+.ar3d-view::after { --w: var(--ar-veil, #fff); content: ''; position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--h1) - 110px);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--w) 0%, transparent), color-mix(in srgb, var(--w) 8%, transparent) 35px, color-mix(in srgb, var(--w) 32%, transparent) 70px, color-mix(in srgb, var(--w) 66%, transparent) 104px, color-mix(in srgb, var(--w) 92%, transparent) 138px, var(--w) 160px);
+  -webkit-mask-image: linear-gradient(90deg, transparent calc(50% - 620px), #000 calc(50% - 420px), #000 calc(50% + 420px), transparent calc(50% + 620px)); mask-image: linear-gradient(90deg, transparent calc(50% - 620px), #000 calc(50% - 420px), #000 calc(50% + 420px), transparent calc(50% + 620px)); }
+.ar3d-room { position: absolute; inset: 140px 50vw 0; }
+.ar3d-on > .ar3d-view { opacity: 1; transition: opacity .3s linear; }
+.ar3d-canvas { position: absolute; max-width: none; }
+
+/* экран: 440 × 942 pt, глубина общая с телефоном */
+.ar3d-scr {
+  position: absolute; left: 0; top: 0; width: 440px; height: 941.7px; transform-origin: 0 0; transform-style: preserve-3d; text-align: left; color: #000;
+  font: 400 16px/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+  --in: cubic-bezier(0.72, 0, 0, 1); --grey: #8a938f; --bezel: #1f2126;
+  --lift: 0 48px 160px color-mix(in srgb, var(--ar-shadow) 17%, transparent);
+  --cast: 0 42px 140px color-mix(in srgb, var(--ar-shadow) 22%, transparent);
+}
+.ar3d-scr * { box-sizing: border-box; }
+.ar3d-scr img { max-width: none; display: block; }
+.s3-flat { position: absolute; inset: 0; overflow: hidden; will-change: transform;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 941.72'%3E%3Cpath fill='%23fff' d='M440 81.48L440 79.21L440 76.94L439.99 74.68L439.99 72.44L439.98 70.21L439.95 68L439.87 65.79L439.77 63.6L439.61 61.43L439.42 59.24L439.18 57.06L438.89 54.88L438.54 52.71L438.13 50.54L437.66 48.39L437.12 46.27L436.53 44.15L435.84 42.06L435.08 40L434.26 37.99L433.38 36.02L432.42 34.08L431.4 32.2L430.31 30.39L429.17 28.62L427.99 26.9L426.76 25.23L425.49 23.61L424.2 22.05L422.84 20.53L421.46 19.06L420.02 17.63L418.55 16.23L417.01 14.87L415.42 13.53L413.79 12.26L412.1 11.04L410.36 9.85L408.54 8.75L406.65 7.71L404.72 6.73L402.73 5.82L400.7 4.98L398.63 4.21L396.51 3.52L394.37 2.92L392.21 2.37L390.01 1.88L387.8 1.48L385.58 1.12L383.35 0.81L381.12 0.58L378.87 0.38L376.63 0.22L374.36 0.13L372.09 0.05L369.79 0.02L367.45 0.01L365.11 0L362.77 0L77.23 0L74.89 0L72.55 0.01L70.21 0.02L67.91 0.05L65.64 0.13L63.37 0.22L61.13 0.38L58.88 0.58L56.65 0.81L54.42 1.12L52.2 1.48L49.99 1.88L47.79 2.37L45.63 2.92L43.49 3.52L41.37 4.21L39.3 4.98L37.27 5.82L35.28 6.73L33.35 7.71L31.46 8.75L29.64 9.85L27.9 11.04L26.21 12.26L24.58 13.53L22.99 14.87L21.45 16.23L19.98 17.63L18.54 19.06L17.16 20.53L15.8 22.05L14.51 23.61L13.24 25.23L12.01 26.9L10.83 28.62L9.69 30.39L8.6 32.2L7.58 34.08L6.62 36.02L5.74 37.99L4.92 40L4.16 42.06L3.47 44.15L2.88 46.27L2.34 48.39L1.87 50.54L1.46 52.71L1.11 54.88L0.82 57.06L0.58 59.24L0.39 61.43L0.23 63.6L0.13 65.79L0.05 68L0.02 70.21L0.01 72.44L0.01 74.68L0 76.94L0 79.21L0 81.48L0 860.24L0 862.51L0 864.77L0.01 867.04L0.01 869.28L0.02 871.51L0.05 873.72L0.13 875.92L0.23 878.11L0.39 880.29L0.58 882.48L0.82 884.66L1.11 886.84L1.46 889.01L1.87 891.18L2.34 893.32L2.88 895.45L3.47 897.57L4.16 899.66L4.92 901.71L5.74 903.72L6.62 905.7L7.58 907.64L8.6 909.52L9.69 911.33L10.83 913.1L12.01 914.82L13.24 916.49L14.51 918.11L15.8 919.67L17.16 921.18L18.54 922.65L19.98 924.08L21.45 925.49L22.99 926.85L24.58 928.18L26.21 929.45L27.9 930.68L29.64 931.86L31.46 932.97L33.35 934.01L35.28 934.99L37.27 935.9L39.3 936.74L41.37 937.51L43.49 938.19L45.63 938.8L47.79 939.35L49.99 939.83L52.2 940.24L54.42 940.59L56.65 940.9L58.88 941.14L61.13 941.33L63.37 941.5L65.64 941.59L67.91 941.66L70.21 941.7L72.55 941.71L74.89 941.71L77.23 941.71L362.77 941.71L365.11 941.71L367.45 941.71L369.79 941.7L372.09 941.66L374.36 941.59L376.63 941.5L378.87 941.33L381.12 941.14L383.35 940.9L385.58 940.59L387.8 940.24L390.01 939.83L392.21 939.35L394.37 938.8L396.51 938.19L398.63 937.51L400.7 936.74L402.73 935.9L404.72 934.99L406.65 934.01L408.54 932.97L410.36 931.86L412.1 930.68L413.79 929.45L415.42 928.18L417.01 926.85L418.55 925.49L420.02 924.08L421.46 922.65L422.84 921.18L424.2 919.67L425.49 918.11L426.76 916.49L427.99 914.82L429.17 913.1L430.31 911.33L431.4 909.52L432.42 907.64L433.38 905.7L434.26 903.72L435.08 901.71L435.84 899.66L436.53 897.57L437.12 895.45L437.66 893.32L438.13 891.18L438.54 889.01L438.89 886.84L439.18 884.66L439.42 882.48L439.61 880.29L439.77 878.11L439.87 875.92L439.95 873.72L439.98 871.51L439.99 869.28L439.99 867.04L440 864.77L440 862.51L440 860.24Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }   /* контур экрана параллелен кромке металла: чёрная рамка одной толщины и на изгибе; считает tools/phone_screen_path.mjs */
+/* что вылетает: лежит в экране, потом поднимается к зрителю */
+.s3-lift { position: absolute; transform: translateZ(1px); transition: transform 1.1s var(--in); will-change: transform; }
+
+/* строка состояния и шапка — размеры прежнего экрана */
+.s3-status { position: absolute; inset: 0 0 auto; height: 53px; z-index: 3; }
+.s3-status > * { position: absolute; }   /* всё по центру выреза камеры: 36.35 pt */
+.s3-time { left: 50px; top: 25.6px; width: 64.5px; text-align: center; font-weight: 600; font-size: 17.9px; line-height: 1.2; letter-spacing: -.36px; }
+.s3-island { left: 152.4px; top: 15px; width: 135.8px; height: 42.7px; border-radius: 21.4px; background: var(--bezel); }
+.s3-cell { left: 319.6px; top: 30px; width: 20.3px; height: 12.75px; }
+.s3-wifi { left: 345.9px; top: 29.8px; width: 18.3px; height: 13.15px; }
+.s3-bat { left: 370.2px; top: 29.6px; width: 26.3px; height: 13.55px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26.3 13.55'%3E%3Crect x='.6' y='.6' width='25.1' height='12.35' rx='3.4' fill='none' stroke='%23000' stroke-width='1.2' opacity='.45'/%3E%3Crect x='2.4' y='2.4' width='21.5' height='8.75' rx='1.8'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }   /* одной картинкой: рамка из двух узлов на мелком телефоне рассыпалась */
+.s3-cap { left: 397.7px; top: 33.95px; width: 1.6px; height: 4.8px; }
+.s3-nav { position: absolute; left: 20px; right: 20px; top: 66px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.s3-back { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: 0 7px 24px color-mix(in srgb, var(--ar-shadow) 12%, transparent); }
+.s3-back svg { width: 25px; height: 25px; margin-left: -2px; }
+.s3-stars { display: inline-flex; gap: 1.5px; }
+.s3-stars i { position: relative; width: 1em; height: 1em; color: color-mix(in srgb, currentColor 22%, transparent); }
+.s3-stars i > b { position: absolute; inset: 0; width: var(--f); overflow: hidden; color: var(--color-violet-500); }
+.s3-stars svg { display: block; width: 1em; height: 1em; }
+.s3-flag { display: block; border-radius: 50%; background: linear-gradient(var(--tint), var(--tint)), var(--f) center / cover; --tint: color-mix(in srgb, var(--color-violet-500) 12%, transparent); }   /* тон поверх флага: белый низ не сливается с белой карточкой */
+
+/* экран 1: страница приложения */
+.s3-head { position: absolute; left: 144px; right: 20px; top: 124px; height: 108px; display: flex; gap: 16px; }
+.s3-icon { left: 20px; top: 124px; width: 108px; height: 108px; border-radius: 25px; background: url(icons/you.svg) center / cover; }
+.s3-name { display: flex; flex-direction: column; gap: 3px; padding-top: 2px; }
+.s3-name b { font-size: 23px; line-height: 27px; font-weight: 700; letter-spacing: -.3px; }
+.s3-name > span { font-size: 15.5px; line-height: 20px; color: var(--grey); }
+.s3-get { left: 144px; top: 198px; }
+/* Get — ход кнопки App Store: сжимается к левому краю в кружок, кольцо крутится, потом заполняется по кругу (внутри квадрат «стоп»),
+   раскрывается вправо в Open. Обратно: справа вкатывается звезда с кнопок сайта, стирает Open и собирает кнопку в круг, потом катится
+   вправо и открывает Get. --r — место звезды: 0 — в круге, 1 — за правым краем; от неё же ширина кнопки и край надписи */
+.s3-get { width: 96px; height: 34px; --w: 82px; }
+.s3-get:is([data-s="open"], [data-s="star"]) { --w: 96px; }
+.s3-pill { position: absolute; left: 0; top: 0; width: min(var(--w), 34px + var(--r) * 90px); height: 34px; border-radius: 17px; overflow: hidden; background: var(--color-violet-500); color: #fff; font-weight: 700; font-size: 17px; line-height: 34px; white-space: nowrap;
+  --r: 1; transform: scale(var(--s)); transform-origin: 41px 50%; transition: --r .8s var(--in), background-color .14s linear, --s .16s var(--in); }
+.s3-pill.is-press { --s: .94; background: color-mix(in srgb, var(--color-violet-500) 62%, #fff); }
+.s3-word { position: absolute; left: 0; top: 0; width: var(--w); text-align: center; clip-path: inset(0 max(0px, var(--w) - 17px - var(--r) * 90px) 0 0); }
+.s3-roll { position: absolute; left: 7px; top: 6.6px; width: 20px; height: 20px; overflow: visible; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; transform-origin: 50% 52.1%; transform: translateX(calc(var(--r) * 90px)) rotate(calc(var(--r) * 360deg)); }
+[data-s="wait"] .s3-pill, [data-s="load"] .s3-pill { width: 34px; background: transparent; color: transparent; transition: width .36s var(--in), background-color .16s linear .2s, color .08s linear; }
+[data-s="open"] .s3-pill { transition: width .4s var(--in), background-color .14s linear, color .12s linear .16s, --s .16s var(--in); }
+[data-s="star"] .s3-pill { --r: 0; transition: --r .8s var(--in); }
+.s3-ring { position: absolute; left: 0; top: 0; width: 34px; height: 34px; transform: rotate(-90deg); fill: none; stroke-width: 3; stroke: transparent; transition: stroke .12s linear; }
+.s3-ring rect { stroke: none; fill: transparent; transition: fill .16s linear; }
+[data-s="open"] .s3-ring :is(circle, rect) { transition-duration: .06s; }
+[data-s="wait"] .s3-ring .a { stroke: color-mix(in srgb, var(--color-violet-500) 34%, #fff); transition-delay: .24s; }
+[data-s="load"] .s3-ring .t { stroke: color-mix(in srgb, var(--color-violet-500) 20%, #fff); }
+[data-s="load"] .s3-ring .a { stroke: var(--color-violet-500); }
+[data-s="load"] .s3-ring rect { fill: var(--color-violet-500); }
+.s3-first { left: 16px; top: 256px; transform-origin: 50% 0; }
+.s3-second { left: 224px; top: 256px; }
+.s3-shot { position: relative; display: block; width: 200px; height: 446px; border-radius: 26px; overflow: hidden; background: var(--color-violet-500); color: #fff; }
+.s3-shot > b { position: absolute; left: 0; right: 0; top: 24px; text-align: center; font: 800 24px/26px var(--font-ar-display), sans-serif; letter-spacing: -.5px; }
+.s3-shot-1 { background: linear-gradient(180deg, var(--color-violet-100), #cbb2f3); color: var(--color-navy-500); }   /* #cbb2f3 — второй тон иконки */
+.s3-shot-2 { background: #fff; color: var(--color-navy-500); box-shadow: 0 10px 34px color-mix(in srgb, var(--ar-shadow) 8%, transparent); }
+.s3-mini { position: absolute; left: 15px; right: 15px; top: 104px; height: 372px; padding: 38px 7px 0; border-radius: 32px; border: 5px solid var(--bezel); background: #fff; color: var(--color-navy-500); display: flex; flex-direction: column; align-items: stretch; gap: 8px; box-shadow: 0 30px 100px color-mix(in srgb, var(--ar-shadow) 17%, transparent); }
+.s3-mini::before { content: ''; position: absolute; z-index: 2; left: 50%; top: 9px; width: 48px; height: 14px; margin-left: -24px; border-radius: 7px; background: var(--bezel); }
+/* первый скриншот: кнопка VPN. Всё движение рисует phone3d/vpn.js в svg во весь экран скриншота; здесь — место под кнопку и подпись состояния.
+   Движутся не transform и opacity слоёв: иначе браузер выносит части в отдельные слои и на наклонном экране их края рвутся */
+@property --s { syntax: '<number>'; inherits: false; initial-value: 1; }
+@property --r { syntax: '<number>'; inherits: true; initial-value: 1; }
+.s3-shot-1 .s3-mini { overflow: hidden; }
+.s3-vpn { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.s3-power { flex: none; height: 112px; margin: 34px 0 26px; }
+.is-press { --s: .9; }
+.s3-state { position: relative; height: 16px; margin-bottom: 8px; text-align: center; font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: -.1px; }
+.s3-state span { position: absolute; inset: 0; color: transparent; transition: color .14s linear; }
+.ar3d-scr:not(.is-link, .is-vpn) .s3-state span:nth-child(1) { color: var(--grey); transition-delay: .12s; }
+.is-link .s3-state span:nth-child(2) { color: var(--color-violet-500); transition-delay: .12s; } .is-vpn .s3-state span:nth-child(3) { color: #fff; transition-delay: .12s; }
+.s3-shot-1 .s3-place { position: relative; }
+/* второй скриншот: выбор страны — список с флагами, выбранная строка крупнее телефона */
+.s3-find { flex: none; display: flex; align-items: center; gap: 5px; height: 30px; margin-bottom: 4px; padding: 0 9px; border-radius: 10px; background: var(--color-lavender-100); color: var(--grey); font-weight: 500; font-size: 12px; }
+.s3-find svg { width: 14px; height: 14px; }
+.s3-place { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 8px; border-radius: 13px; background: var(--color-lavender-100); font-weight: 600; font-size: 12px; letter-spacing: -.1px; white-space: nowrap; }
+.s3-place .s3-flag { flex: none; width: 20px; height: 20px; }
+.s3-place i { flex: none; margin-left: auto; width: 13px; height: 13px; border-radius: 50%; background: color-mix(in srgb, var(--color-violet-500) 18%, #fff); }
+.s3-shot-1 .s3-place i { transition: background-color .4s linear; }
+.is-vpn .s3-shot-1 .s3-place i { background: var(--color-violet-500); }
+.s3-shot-2 .s3-place { flex: none; height: 34px; padding: 0 9px 0 7px; gap: 5px; font-size: 11.5px; letter-spacing: -.2px; background: transparent; transform-origin: 22% 50%; }
+/* выбранная строка приподнята: в этой перспективе поднятое уходит вверх и влево от своей строки, тень остаётся на месте */
+.s3-shot-2 .s3-place.is-on { position: relative; z-index: 1; transform: translate(-5px, -6px) scale(1.12); transform-origin: 50% 50%; background: var(--color-violet-100); box-shadow: 0 14px 46px color-mix(in srgb, var(--ar-shadow) 16%, transparent); }
+.s3-place .s3-sig { display: flex; align-items: flex-end; gap: 2px; width: auto; height: 11px; border-radius: 0; background: none; color: color-mix(in srgb, var(--color-violet-500) 55%, #fff); }
+.s3-sig u { width: 3px; height: 5px; border-radius: 1px; background: currentColor; } .s3-sig u:nth-child(2) { height: 8px; } .s3-sig u:nth-child(3) { height: 11px; }
+.s3-place.is-on .s3-sig { color: var(--color-violet-500); }
+.s3-facts { position: absolute; left: 20px; right: 20px; top: 800px; display: flex; justify-content: space-around; text-align: center; color: var(--grey); }
+.s3-facts > span { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.s3-facts > span > b { font-size: 22px; line-height: 26px; }
+
+/* экран 2: рейтинг и лента отзывов */
+.s3-rate { left: 14px; top: 118px; width: 412px; height: 116px; padding: 10px 18px; border-radius: 24px; background: #fff; display: flex; gap: 20px; justify-content: space-between; box-shadow: 0 10px 34px color-mix(in srgb, var(--ar-shadow) 8%, transparent); }
+.s3-avg { position: relative; flex: 1; }
+.s3-avg > b { display: block; font: 700 62px/58px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, sans-serif; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.s3-avg > div { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 15px; }
+.s3-count { color: var(--grey); font-weight: 600; font-size: 14px; white-space: nowrap; }
+.s3-up { position: absolute; left: 104px; top: 34px; display: flex; align-items: center; gap: 2px; font-weight: 600; font-size: 14px; line-height: 18px; color: var(--color-violet-500); white-space: nowrap; transition: opacity .5s linear; }
+.s3-up svg { width: 14px; height: 14px; }
+.s3-new { width: 158px; font-size: 11px; color: var(--grey); }
+.s3-new p { margin: 1px 0 5px; display: flex; justify-content: space-between; font-size: 13px; line-height: 16px; }
+.s3-new p b { color: #12a150; font-weight: 600; font-variant-numeric: tabular-nums; }
+.s3-new div { display: flex; align-items: center; gap: 7px; height: 14px; }
+.s3-new div > span { width: 7px; }
+.s3-new i { flex: 1; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--color-violet-500) 12%, #fff); overflow: hidden; }
+.s3-new u { display: block; height: 100%; border-radius: 3px; background: var(--color-violet-500); transition: width .5s ease; }
+.s3-feed { position: absolute; left: 14px; top: 248px; width: 412px; transform-style: preserve-3d; }
+.s3-review { --y: 0; position: absolute; left: 0; top: 0; width: 412px; height: 74px; padding: 0 18px 0 16px; border-radius: 24px; background: #fff; display: flex; align-items: center; gap: 13px; will-change: transform, opacity;
+  box-shadow: 0 10px 34px color-mix(in srgb, var(--ar-shadow) 8%, transparent); transform: translate3d(0, calc(var(--y) * 84px), 2px); transition: transform 1.1s var(--in), opacity .5s linear; }
+.s3-review::after, .s3-rate::after, .s3-icon::after, .s3-first::after, .s3-second::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--lift); opacity: 0; transition: opacity 1.1s var(--in); }
+:is(.s3-first, .s3-second)::after { border-radius: 26px; }
+:is(.s3-first, .s3-second)::after { box-shadow: var(--cast); }   /* под скриншотами тень плотнее, чем под карточками */
+.s3-icon::after { box-shadow: 0 24px 80px color-mix(in srgb, var(--ar-shadow) 22%, transparent); }
+.s3-review .s3-flag { width: 38px; height: 38px; flex: none; }
+.s3-review > span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.s3-review > span > b { font-size: 17px; line-height: 21px; letter-spacing: -.2px; white-space: nowrap; }
+.s3-review > span > span { display: flex; align-items: center; gap: 8px; font-size: 14.5px; line-height: 18px; color: var(--grey); }
+.s3-review time { align-self: flex-start; padding-top: 16px; font-size: 14px; line-height: 18px; color: var(--grey); }
+.s3-review[data-pos="1"] { --y: 1; } .s3-review[data-pos="2"] { --y: 2; } .s3-review[data-pos="3"] { --y: 3; } .s3-review[data-pos="4"] { --y: 4; } .s3-review[data-pos="5"] { --y: 5; } .s3-review[data-pos="6"] { --y: 6; }
+.s3-review[data-pos="7"] { --y: 7; opacity: 0; }
+.s3-review[data-pos="-1"] { opacity: 0; }
+.s3-review[data-pos="0"] { transition: transform 1.1s var(--in), opacity .2s linear .36s; }   /* проявляется, когда прежний уже ушёл вниз */
+
+/* вылет: глубина в pt экрана, перспектива — от камеры сцены */
+.is-out .s3-first { transform: translate3d(24px, -6px, 88px) scale(1.14); }   /* первый выше второго; телефоны здесь стоят вплотную, поэтому за край он не выступает */
+.is-out .s3-second { transform: translate3d(24px, 24px, 26px); transition-delay: .06s; }   /* второй ближе к экрану, его верх на 18 pt ниже верха первого */
+.is-out .s3-icon { transform: translate3d(8px, -5px, 48px); transition-delay: .1s; }
+.is-out .s3-get { transform: translate3d(8px, -4px, 30px); transition-delay: .16s; }
+.is-out .s3-rate { transform: translate3d(0, 0, 52px); transition-delay: .1s; }
+.is-out .s3-review[data-pos="0"] { transform: translate3d(-10px, 6px, 116px); }
+.is-out .s3-review[data-pos="-1"] { transform: translate3d(33px, -10px, 300px); }
+.is-out :is(.s3-icon, .s3-rate, .s3-first, .s3-second, .s3-review[data-pos="0"])::after { opacity: 1; }
+/* на телефоне край корпуса — у края окна: вылет больше к зрителю, чем вбок */
+@media (max-width: 767px) {
+  .is-out .s3-rate { transform: translate3d(8px, 0, 40px); }
+  .is-out .s3-review[data-pos="0"] { transform: translate3d(12px, 4px, 84px); }
+  .is-out .s3-review[data-pos="-1"] { transform: translate3d(24px, -10px, 240px); }
+}
+@media (prefers-reduced-motion: reduce) { .ar3d-view, .ar3d-view * { transition: none !important; animation: none !important; } }

@@ -1,0 +1,38 @@
+/* E09 · Текст под заголовками — на ступень спокойнее заголовка
+   Решение владельца на rankforge 16.12.2026: «давай весь текст от заголовков чуть отделим темнее цветом, чтоб не просто
+   белый текст был, на белом фоне также чуть бледнее» — там 60 % на обоих фонах.
+   Где: главная —
+   • описания разделов и первого экрана: 6, от «Improve your app rating…» до «Ratings are delivered…»; описание в
+     финальном блоке;
+   • три текста шагов в «How we get it done»;
+   • тексты пяти светлых карточек в «Three situations…» и «Your app deserves 5 stars»;
+   • подписи под оценкой в двух карточках «Ratings that moved» (сиреневой и тёмно-синей);
+   • тексты отзывов на белой и сиреневой карточках;
+   • ответы в FAQ.
+   Было: на светлом описания разделов — navy 100 %, тем же цветом, что заголовок; тексты карточек — navy 78 %; ответы
+   FAQ — чернила 72 %; на тёмном — белый 78 % и 100 %.
+   Стало: на светлом — navy 60 %, на тёмном — белый 60 %. Navy, а не серый: им набраны заголовки apprating, второй тон
+   остаётся в той же краске. Контраст: 5.1 : 1 на белом, 4.9 : 1 на сиреневом #F6F3FB, 7.1 : 1 на тёмно-синем.
+   Не меняются: заголовки, кнопки, вопросы FAQ, цифры и подписи в отзывах («3.0 → 4.2 rating in 21 days»), имена.
+   Текст на фиолетовых карточках остаётся белым: белый 60 % на violet-500 даёт 2.7 : 1.
+   В исходнике: второй тон текста apprating — один токен (navy 60 % на светлом, белый 60 % на тёмном) вместо 100 / 78 / 72 %
+   в правилах ar-stage-copy, ar-what-lead, ar-head-lead, ar-stack-head, ar-rail-step-body, ar-tile-body, ar-card-note,
+   ar-card-who, ar-fan-quote, ar-cta и faq-body. */
+:root {
+  --ar-body-light: color-mix(in srgb, var(--color-navy-500) 60%, transparent);
+  --ar-body-dark: color-mix(in srgb, var(--color-white-000) 60%, transparent);
+}
+[data-lm-page="home"] main .ar-stage-copy > p.text-pretty,
+[data-lm-page="home"] main .ar-what-lead > p.text-pretty,
+[data-lm-page="home"] main .ar-head-lead > p.text-pretty,
+[data-lm-page="home"] main .ar-stack-head p.text-pretty,
+[data-lm-page="home"] main .ar-tile:not(.ar-tile-accent) .ar-tile-body,
+[data-lm-page="home"] main .ar-card-lavender .ar-card-note,
+[data-lm-page="home"] main .ar-card-lavender .ar-card-who,
+[data-lm-page="home"] main .ar-fan-white .ar-fan-quote,
+[data-lm-page="home"] main .ar-fan-lavender .ar-fan-quote,
+[data-lm-page="home"] main .ar-faq .faq-body { color: var(--ar-body-light) !important; }
+[data-lm-page="home"] main .ar-rail-step-body,
+[data-lm-page="home"] main .ar-cta p.text-pretty,
+[data-lm-page="home"] main .ar-card-navy .ar-card-note,
+[data-lm-page="home"] main .ar-card-navy .ar-card-who { color: var(--ar-body-dark) !important; }

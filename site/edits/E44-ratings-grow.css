@@ -1,0 +1,86 @@
+/* E44 · «Ratings that moved»: три приложения по очереди на одном месте, рейтинг растёт на глазах
+   Владелец 29.12, к скриншоту раздела: «вот эти карточки не нравятся, как показываются, посмотри на дрибле популярные залайканные похожие виды
+   лендингов, и нужно как-то показывать в динамике, что был такой рейтинг, а стал другой, можно от скролла зависимость делать». К первой версии,
+   трём строкам друг под другом: «расположение фиговое, нужно как-то все 3 поочерёдно показывать, но скрывать предыдущие, поверх или уводя».
+   Где: главная, раздел Results.
+   Было: три наклонные карточки 480 px справа, ложатся стопкой; «3.0 → 4.2» стоит готовым текстом, под ним полоска 6 px; слева под заголовком пусто.
+   Стало:
+   • раздел закрепляется на экране: заголовок слева, пояснение справа, под ними одна крупная карточка до низа окна. Прокрутка меняет приложения;
+   • двигает всё сама прокрутка, пустых участков нет: рейтинг карточки растёт → следующая выезжает снизу поверх → растёт её рейтинг. Прежняя
+     уходит вглубь (92 % размера) и скрывается целиком. Назад — так же в обратную сторону. Остановили прокрутку — остановилось и движение
+     (владелец 29.12: «карточки вроде норм, но не нравится скролл и закраска звёзд, не очевидно и кажется, что стоит на месте всё»);
+   • карточка собрана на разнице размеров (владелец: «нет мелких деталей, текста или подписей, громоздкое всё, нужно играть с размерами, может, звёзды
+     мельче, а разбивка есть ещё самой формы блока, а может, сделать как перед футером, звёзды анимируются, но не то же самое»):
+     — главное одно: число 240 px слева внизу. Сначала это старый рейтинг, от прокрутки цифры перекатываются по десятым и число вырастает с 60 %;
+     — рядом мелко: пять звёзд по 22 px, закрашенных до текущего рейтинга, «Before 3.0» и «Gain +1.2»;
+     — 30.12 карточка — одна плашка, всё стоит по её углам: слева вверху приложение крупно, до 48 px («заголовок слева сверху крупнее»), и «App Store
+       rating», слева внизу рейтинг, справа внизу срок кампании «21 days». Низ чисел на одной линии. Отдельная плашка срока, вырез под неё и клетки
+       недель убраны («убрать плашку мелкую справа и вписать всё, что там, в общую… недели и писать week 1 и week 2 не нужно»);
+     — фон: пять вложенных звёзд, по одной на балл, внешняя шире карточки и срезана её краями. В начале звёзд нет («фоновую звезду делать больше,
+       и вначале она не видна и постепенно от скролла проявляется»): с ростом рейтинга они проявляются по одной, от внутренней к внешней,
+       подрастают и раскручиваются в одну звезду. Яркость в конце — по баллам: 4.2 — четыре горят, пятая чуть;
+   • раздел держится 2.06 высоты окна: 0.42 — рост, 0.36 — выезд следующей карточки;
+   • при «уменьшить движение» закрепления нет: три карточки друг под другом с готовым итогом.
+   Цвета прежние: фиолетовая, лавандовая и тёмная. Цифры и названия берём из карточек; мелкие подписи App Store rating, Before, Gain, Campaign — новые, прирост посчитан.
+   В исходнике: у контейнера раздела высота «сцена + 206svh», .ar-stack-grid — sticky, top 128 px; вместо .ar-stack — список карточек одна на другой;
+   размеры от карточки (cqw, cqh). Якорь #results — на контейнере, а не на подписи: подпись прилипает (E25). Смена карточек, перекат цифр и доли звёзд — edits/E44-ratings-grow.js.
+   30.12: раздел, ушедший с экрана, сразу встаёт в конечное положение. Раньше после прыжка по меню последняя плашка застывала на 150 px ниже и
+   заходила на панель Impact. */
+[data-lm-page="home"] main .arR-pin { scroll-margin-top: 128px; --stage: max(460px, 100vh - 160px); --stage: max(460px, 100svh - 160px); height: calc(var(--stage) + 206vh); height: calc(var(--stage) + 206svh); }
+[data-lm-page="home"] main .ar-stack-grid.arR { position: sticky; top: 128px; display: flex; flex-direction: column; align-items: stretch; gap: 40px; height: var(--stage); }
+[data-lm-page="home"] main .ar-stack-grid.arR > .ar-stack { display: none; }
+[data-lm-page="home"] main .ar-stack-grid.arR > .ar-stack-head { position: static; }
+@media (min-width: 1024px) {
+  [data-lm-page="home"] main .ar-stack-grid.arR > .ar-stack-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; align-items: start; }
+  [data-lm-page="home"] main .ar-stack-grid.arR > .ar-stack-head > .ar-stack-eyebrow { grid-column: 1 / -1; }
+  [data-lm-page="home"] main .ar-stack-grid.arR > .ar-stack-head > div { margin-top: 0; padding-top: 6px; }
+}
+.arR__list { position: relative; flex: 1 1 0; min-height: 0; margin: 0; padding: 0; list-style: none; }
+.arR__row { position: absolute; inset: 0; container-type: size; color: var(--ink); font-variant-numeric: tabular-nums; }
+.arR__row small { font-size: 13px; line-height: 16px; font-weight: 400; color: var(--soft); }
+.arR__row.is-violet { --bg: var(--color-violet-500); --ink: var(--color-white-000); --soft: color-mix(in srgb, var(--color-white-000) 76%, var(--bg)); --now: var(--color-white-000); --no: color-mix(in srgb, var(--color-white-000) 28%, var(--bg)); --sky: var(--color-white-000); --hi: .24; }
+.arR__row.is-lavender { --bg: var(--color-violet-100); --ink: var(--color-navy-500); --soft: var(--ar-body-light); --now: var(--color-violet-500); --no: color-mix(in srgb, var(--color-violet-500) 22%, var(--bg)); --sky: var(--color-violet-500); --hi: .24; }
+.arR__row.is-navy { --bg: var(--ar-dark); --ink: var(--color-white-000); --soft: var(--ar-body-dark); --now: var(--color-violet-200); --no: color-mix(in srgb, var(--color-violet-200) 22%, var(--bg)); --sky: var(--color-violet-500); --hi: .5; }
+.arR__card { --n: min(21cqw, 43cqh); --pad: 44px; position: absolute; inset: 0; background: var(--bg); border-radius: 40px; overflow: hidden; }
+.arR__sky { position: absolute; left: 66%; top: 56%; width: max(250cqh, 118cqw); aspect-ratio: 1; height: auto; transform: translate(-50%, -50%); overflow: visible; }
+.arR__hi { stop-color: var(--sky); stop-opacity: var(--hi); } .arR__lo { stop-color: var(--sky); stop-opacity: .02; }
+.arR__who { position: absolute; left: var(--pad); top: 38px; display: grid; gap: 8px; }
+.arR__who b { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: clamp(32px, 3.9cqw, 48px); line-height: 1.08; font-weight: 700; letter-spacing: -.025em; }
+.arR__who small { font-size: 15px; line-height: 20px; }
+.arR__num { position: absolute; left: var(--pad); bottom: calc(45px - .1 * var(--n)); display: flex; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; font-size: var(--n); line-height: 1; height: .92em; align-items: center; overflow: hidden; transform-origin: 0 89%;
+  -webkit-mask: linear-gradient(transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(transparent, #000 8%, #000 92%, transparent); }
+.arR__num > b { font: inherit; }
+.arR__num > .arR__dot { width: .24em; text-align: center; }
+.arR__reel { display: block; width: .535em; height: 1em; }
+.arR__reel > span { display: block; height: 1em; text-align: center; margin-inline: -.03em; }
+.arR__side { position: absolute; left: calc(var(--pad) + 1.31 * var(--n) + 24px); bottom: 34px; display: grid; gap: 18px; }
+.arR__stars { display: flex; gap: 3px; }
+.arR__stars svg { width: 22px; height: 22px; overflow: visible; }
+.arR__now { stop-color: var(--now); } .arR__no { stop-color: var(--no); }
+.arR__facts { display: flex; gap: 28px; }
+.arR__facts > span { display: grid; gap: 2px; }
+.arR__facts b { font-size: 18px; line-height: 24px; font-weight: 600; }
+.arR__term { position: absolute; right: var(--pad); bottom: 29px; display: grid; justify-items: end; gap: 4px; }
+.arR__count { font-size: 18px; line-height: 1; font-weight: 600; }
+.arR__count b { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; font-size: clamp(48px, 16cqh, 88px); letter-spacing: -.03em; margin-right: 6px; }
+.arR__say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@supports (corner-shape: squircle) { .arR__card { border-radius: 73px; corner-shape: squircle; } }
+@media (max-width: 767px) {
+  [data-lm-page="home"] main .arR-pin { scroll-margin-top: 104px; --stage: max(430px, 100vh - 124px); --stage: max(430px, 100svh - 124px); }
+  [data-lm-page="home"] main .ar-stack-grid.arR { top: 104px; gap: 24px; }
+  .arR__card { --n: min(26.5cqw, 25cqh); --pad: 24px; }
+  .arR__sky { left: 62%; top: 46%; width: 190cqh; }
+  .arR__who { top: 24px; gap: 4px; } .arR__who b { font-size: clamp(22px, 7.8cqw, 32px); } .arR__who small { font-size: 13px; line-height: 16px; }
+  @supports (corner-shape: squircle) { .arR__card { border-radius: 59px; } }
+  .arR__num { bottom: calc(25px - .1 * var(--n)); }
+  .arR__side { left: var(--pad); bottom: calc(24px + .73 * var(--n) + clamp(12px, 4cqh, 24px)); gap: clamp(8px, 2.6cqh, 16px); }
+  .arR__stars svg { width: 18px; height: 18px; }
+  .arR__facts { gap: 20px; } .arR__facts b { font-size: 16px; line-height: 20px; }
+  .arR__term { bottom: 18px; } .arR__count { font-size: 15px; } .arR__count b { font-size: clamp(32px, 8cqh, 48px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-lm-page="home"] main .arR-pin { height: auto; }
+  [data-lm-page="home"] main .ar-stack-grid.arR { position: static; height: auto; }
+  .arR__list { display: grid; gap: 16px; flex: none; }
+  .arR__row { position: relative; height: min(560px, 130vw); }
+}

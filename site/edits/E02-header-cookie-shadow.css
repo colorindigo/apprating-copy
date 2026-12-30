@@ -1,0 +1,24 @@
+/* E02 · Шапка и баннер куки: тень в тон сайта и размытая, без рамки поверх тени (каталог: gray-shadow, double-edge)
+   Где: главная — плашка шапки (ads-header-bar, видна на всей странице) и баннер куки внизу слева.
+   Было:
+   • шапка — рамка 1 px (navy 8 %) и две короткие тени (0 2px 6px, navy 6 % и 0 12px 32px, navy 10 %): у плашки два края;
+   • баннер куки — рамка 1 px (белый 18 %) и стандартная серая тень shadow-lg (чёрный 10 %).
+   Стало: рамки нет, тень одна — 0 30px 100px, плотность 20 %, цвет — смесь violet-500 60 % и navy-500 40 %. До 24.12 было
+   0 24px 72px -16px, 26 %; владелец: «размывать чуть больше, но по игреку смещать ниже», его образец — Y 60, размытие 200
+   для объекта 896 × 580, то есть сдвиг вниз — 0.3 размытия.
+   Решения владельца на rankforge (14.12.2026): тень шапки «не должна быть серая … и более размытая», баннер куки — тем же
+   токеном; 11.12.2026 на баннере куки: рамка вместе с тенью не нужна — край даёт тень. Геометрия теперь своя;
+   на rankforge смесь с ink-900, здесь — с navy-500: тёмный тон apprating, им набраны заголовки.
+   В исходнике: у .ads-header-bar и у баннера [data-optout-banner] убрать border, box-shadow — один токен тени плашки
+   (рядом с --ar-shadow). */
+:root {
+  --ar-plate-shadow: 0 30px 100px 0 color-mix(in srgb, color-mix(in srgb, var(--color-violet-500) 60%, var(--color-navy-500)) 20%, transparent);
+}
+[data-lm-page="home"] body > header .ads-header-bar {
+  border-color: transparent !important;   /* ширина рамки остаётся — размер плашки не меняется */
+  box-shadow: var(--ar-plate-shadow) !important;
+}
+[data-lm-page="home"] [data-optout-banner] {
+  border-color: transparent !important;
+  box-shadow: var(--ar-plate-shadow) !important;
+}

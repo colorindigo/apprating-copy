@@ -1,0 +1,11 @@
+/* E21 · Иконка приложения «Your app»: буква A на фиолетовом, как на rankforge; экран приложения — в её цветах
+   Владелец 22.12: «вот такая иконка у нас теперь, её нужно будет заменить», «и цвета под неё в апке покрасить».
+   Где: главная — страница приложения в правом телефоне первого экрана и пример справа в «How we get it done»: список «Your app» в «New campaign» и карточка
+   приложения с оценкой.
+   Было: контурная буква A на #5A2BD1; кнопка Get синяя; в списке «Your app» вместо иконки лиловый квадрат.
+   Стало: иконка из правки E20 для rankforge — фон #8C54E5, белая A со вторым тоном #CBB2F3. Экран приложения в телефоне в этих
+   же цветах: Get — #8C54E5, светлый скриншот — от --color-violet-100 к #CBB2F3 (правила в E16).
+   В исходнике: заменить файл /mock/apps/you на SVG edits/icons/you.svg — тот же, что в пакете rankforge; в списке «Your app» вместо
+   span.bg-accent-violet-soft поставить эту же иконку 16 px. */
+[data-lm-page="home"] [style*="/mock/apps/you.webp"] { background-image: url(icons/you.svg) !important; }
+[data-lm-page="home"] main .ar-rail-card span.bg-accent-violet-soft.h-4.w-4 { background: url(icons/you.svg) center / cover !important; border-radius: 4px !important; }

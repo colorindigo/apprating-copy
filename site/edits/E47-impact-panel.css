@@ -1,0 +1,19 @@
+/* E47 · Impact: две карточки приложений — в стиле остальной страницы
+   Владелец 30.12, к скриншоту панели: «тут стиль немного привести в соответствие, сепаратор более бледный, звёзды скруглить, кнопка GET белая».
+   Где: главная, раздел Impact, карточки Veil и Tunnel внутри белой панели.
+   Было: серая линия под шапкой карточки, звёзды с острыми лучами, серая плашка у GET, серые дорожки полосок; 4.5 и 3.2 — шрифтом текста.
+   Стало:
+   • линия — светло-лиловая: фиолетовый 12 % по тону карточки. Тот же тон у пустых звёзд и у дорожек под полосками, серого не осталось;
+   • звёзды той же формы, но с мягкими лучами, как в Results: обводка в цвет заливки, размер прежний, 16 px;
+   • GET — белая плашка, текст прежний;
+   • 4.5 и 3.2 — Helvetica Neue Bold, как крупные рейтинги в Results.
+   • те же мягкие звёзды 16 px — на картинках раздела Process (на вопрос «скруглить так же?» владелец ответил «Скруглить»).
+   В исходнике: у блока сравнения заменить --border и color-mix(--fg 6 %, 10 %) на этот тон; звезде дать stroke currentColor 3 и scale .92. */
+[data-lm-page="home"] main :is(.ar-frame-in .bg-bg-card, .ar-rail-card) { --pale: color-mix(in srgb, var(--color-violet-500) 12%, var(--color-lavender-100)); }
+[data-lm-page="home"] main .ar-frame-in .bg-bg-card .border-t { border-color: var(--pale); }
+[data-lm-page="home"] main .ar-frame-in .bg-bg-card span.ml-auto.rounded-full { background: var(--color-white-000) !important; }
+[data-lm-page="home"] main .ar-frame-in .bg-bg-card span.h-1\.5 { background: var(--pale) !important; }
+[data-lm-page="home"] main :is(.ar-frame-in .bg-bg-card, .ar-rail-card) .lucide-star[stroke-width="0"] { stroke-width: 3; }
+[data-lm-page="home"] main :is(.ar-frame-in .bg-bg-card, .ar-rail-card) .lucide-star[stroke-width="0"] path { transform: scale(.92); transform-origin: 12px 12px; }
+[data-lm-page="home"] main :is(.ar-frame-in .bg-bg-card, .ar-rail-card) .lucide-star[stroke-width="0"][style*="transparent"] { fill: var(--pale) !important; color: var(--pale) !important; }
+[data-lm-page="home"] main .ar-frame-in .bg-bg-card .items-end > span:first-child { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; }

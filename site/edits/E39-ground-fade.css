@@ -1,0 +1,39 @@
+/* E39 · «How we get it done»: страница плавно темнеет от прокрутки, без линии между разделами
+   Владелец 24.12, к скриншоту стыка белого раздела с тёмным: «а можно эту смену фона делать не через такой переход, а при скролле
+   просто темнеет».
+   Где: главная, раздел Process «How we get it done» и оба его стыка — с Service выше и с Results ниже.
+   Было: у раздела своя тёмная заливка, между белым и тёмным — ровная линия во всю ширину.
+   Стало: своей заливки у раздела нет, темнеет фон всей страницы.
+   • вход: верх раздела на 92 % высоты окна — начало, через 38 % высоты окна прокрутки — фон тёмный. На высоких окнах начало позже: когда первый экран ушёл
+     целиком, иначе был бы виден его белый край;
+   • выход: то же от низа раздела, с 95 % — фон светлеет обратно;
+   • цвет идёт не через серый, а через лиловый и фиолетовый сайта к тёмному;
+   • сам тёмный фон — #241845 вместо #0D093A: серее и фиолетовее. Владелец 24.12: «фон прям говняный, давай чуть более серее или фиолетовее».
+     Чтобы на странице был один тёмный, тем же тоном стали тёмная карточка и финальный блок. Тексты остались navy #0D093A;
+   • тексты трёх разделов на пустом фоне меняются вместе с ним: тёмный ↔ белый, фиолетовый ↔ светло-фиолетовый. Смена быстрая, в середине хода, чтобы текст
+     читался на любом месте остановки. Тексты внутри карточек не меняются: у них своя заливка;
+   • свечение внизу раздела осталось, у нижнего края растворяется. На телефоне оно лежит под панелями с примерами (30.12: ложилось поверх, белое
+     становилось лиловым);
+   Без скрипта раздел выглядит как раньше, с собственной заливкой.
+   В исходнике: заливку .ar-rail-section убрать, фон — у .theme-apprating; цвет, --gT (0 — светлый фон, 1 — тёмный) и --gP (доля хода) считает
+   edits/E39-ground-fade.js. */
+html[data-lm-page="home"] { --ar-dark: #241845; }
+[data-lm-page="home"] main :is(.ar-rail-section, .ar-card-navy, .ar-fan-panel, .ar-cta) { background-color: var(--ar-dark); }
+html.arGround [data-ar-ground] {
+  --gInk: color-mix(in srgb, var(--color-white-000) calc(var(--gT, 0) * 100%), var(--color-navy-500));
+  --gEye: color-mix(in srgb, var(--color-violet-200) calc(var(--gT, 0) * 100%), var(--color-violet-500));
+}
+html.arGround[data-lm-page="home"] main .ar-rail-section { background: none; }
+html.arGround[data-lm-page="home"] main .ar-rail-list { position: relative; }   /* выше свечения из ::before; у широкой версии это делает sticky */
+html.arGround[data-lm-page="home"] main .ar-rail-section::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--gP, 0);
+  background: radial-gradient(60% 50% at 50% 100%, color-mix(in srgb, var(--color-violet-500) 45%, transparent) 0, transparent 70%);
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 60vh), transparent); mask-image: linear-gradient(#000 calc(100% - 60vh), transparent);
+}
+html.arGround[data-lm-page="home"] main [data-ar-ground] :is(.ar-display, .ar-facts > li, .ar-rail-step-title) { color: var(--gInk); }
+html.arGround[data-lm-page="home"] main [data-ar-ground] .ar-display > .block { color: inherit; }
+html.arGround[data-lm-page="home"] main [data-ar-ground] :is(.ar-stack-eyebrow, .ar-rail-step-eyebrow, .ar-rail-star) { color: var(--gEye); }
+html.arGround[data-lm-page="home"] main [data-ar-ground] :is(.ar-what-lead > p.text-pretty, .ar-stack-head p.text-pretty, .ar-rail-step-body) { color: color-mix(in srgb, var(--ar-body-dark) calc(var(--gT, 0) * 100%), var(--ar-body-light)) !important; }
+html.arGround[data-lm-page="home"] main .ar-rail-section .ar-rail-line { background: color-mix(in srgb, var(--gInk) 16%, transparent); }
+html.arGround[data-lm-page="home"] main .ar-rail-section .ar-rail-fill { background: var(--gInk); }
+html.arGround[data-lm-page="home"] main .ar-rail-section .ar-rail-dot { background: var(--gC); }

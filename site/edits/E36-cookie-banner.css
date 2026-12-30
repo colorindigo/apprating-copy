@@ -1,0 +1,14 @@
+/* E36 · Баннер куки — в цветах сайта
+   Где: главная, баннер внизу слева.
+   Было: чёрная плашка #0B0B0C и жёлтая кнопка OK #FBC520 — баннер лежит вне темы apprating и берёт общие цвета; жёлтого на
+   сайте больше нет нигде.
+   Стало: белая плашка с той же тенью, что у шапки и её меню; текст — navy 60 %, ссылки — navy, кнопка OK — фиолетовая, как все
+   главные кнопки.
+   В исходнике: рисовать баннер внутри .theme-apprating и снять с него tone-dark. */
+[data-lm-page="home"] [data-optout-banner] {
+  background: #fff !important; color: var(--color-navy-500);
+  --fg: var(--color-navy-500); --fg-body: color-mix(in srgb, var(--color-navy-500) 60%, transparent);
+  --accent: var(--color-violet-500); --fg-on-accent: #fff;
+}
+[data-lm-page="home"] [data-optout-banner] .btn { --arF: #8C54E5 !important; --arHF: #0D093A !important; }
+@media (max-width: 639px) { [data-lm-page="home"] [data-optout-banner] :is(a, button):not(.btn):first-of-type::before { content: "\A"; white-space: pre; } }   /* ссылки — второй строкой вместе, иначе «Policy» уходила вниз одна */

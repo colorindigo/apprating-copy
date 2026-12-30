@@ -1,0 +1,16 @@
+/* E17 · Заголовки — Helvetica Neue Bold вместо Bricolage Grotesque
+   Владелец 22.12: «а шрифт давай заменим на такой» — скриншот первого экрана gemiad.com («Monetize every user. Even the ones
+   who never pay.»). Шрифт на скриншоте определён по форме букв: Helvetica Neue Bold, совпадение 16 букв из 16 на 94–97 %
+   (Arial и обычная Helvetica — около 90 %). Сам gemiad.com сегодня отдаёт другой шрифт, Manrope: ориентир — скриншот.
+   Где: главная, всё, что было набрано Bricolage Grotesque:
+   • первый экран — «Stop losing installs»;
+   • заголовки разделов, карточек и шагов; цитаты и имена в отзывах; «4 out of 5 users…»;
+   • крупные числа: «3.0 → 4.2», «3.7 → 4.2», «0.0 → 4.6», «01–05»; рейтинг и скриншоты в телефонах первого экрана (E16).
+   Было: Bricolage Grotesque 700 и 800. Стало: Helvetica Neue Bold, 700 — у этого шрифта нет 800.
+   Кегль, интерлиньяж и трекинг прежние: на скриншоте трекинг −0.034 em, у заголовков сайта уже −0.035 em.
+   Основной текст, кнопки и меню остаются на Figtree.
+   Важно для сборки: Helvetica Neue стоит в системе на Mac и iPhone. На Windows и Android её нет — там встанет Arial или Roboto.
+   Чтобы шрифт был одинаковым у всех, нужна веб-лицензия на Helvetica Neue (Monotype); файл со своего Mac на сайт класть нельзя.
+   В исходнике: переменная --font-ar-display и вес 700 в стилях заголовков. */
+[data-lm-page="home"] [class*="__variable_"],
+[data-lm-page="home"] .ar3d-view { --font-ar-display: "Helvetica Neue", Helvetica, Arial, sans-serif !important; }

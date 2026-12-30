@@ -1,0 +1,12 @@
+/* E06 · Номера у вопросов и у карточек «Ratings that moved» (каталог: section-numbers)
+   Где: главная —
+   • «Questions asked before a first campaign», шесть фиолетовых номеров 01–06 перед вопросами;
+   • «Ratings that moved», номера 01, 02, 03 в углу трёх карточек.
+   Было: номер стоит, хотя порядок ничего не значит: вопросы можно читать в любом порядке, карточки — три разных
+   приложения, а не шаги.
+   Стало: номеров нет. Вопрос встаёт от левого края списка, у карточки первой строкой идёт сама оценка «3.0 → 4.2».
+   Тот же довод, что у подписей над заголовками (E01): номер там, где нет последовательности, — украшение.
+   Шаги «01/ … 05/» в «We bring people who install your app» остаются: это порядок действий.
+   В исходнике: у .faq-summary убрать ::before со счётчиком ar-faq; из карточки .ar-card убрать span.ar-card-index. */
+[data-lm-page="home"] main .ar-faq .faq-summary::before { content: none !important; }
+[data-lm-page="home"] main .ar-card .ar-card-index { display: none !important; }
