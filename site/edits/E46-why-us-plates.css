@@ -31,7 +31,7 @@
 .arW__s { position: relative; display: block; width: 84px; margin: -4px 0 0 -2px; }   /* белая звезда вырезана в плашке, внутри номер пункта */
 .arW__s svg { display: block; width: 100%; height: auto; overflow: visible; }
 .arW__s path { fill: var(--color-white-000); }
-.arW__s text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; font-size: 25px; letter-spacing: 0; fill: var(--color-navy-500); }
+.arW__s text { font-weight: 600; font-size: 25px; letter-spacing: 0; fill: var(--color-navy-500); }
 .arW__b { display: block; fill: none; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 .arW__b { position: absolute; left: 30%; bottom: -68px; width: 340px; height: 340px; stroke: var(--color-white-000); }   /* та же иконка в фоне; уходит за правый и нижний край мимо углов, чтобы белая линия не выедала форму плашки */
 .arW li:nth-child(3) .arW__b { bottom: -22px; }   /* наушник целиком над нижним краем */

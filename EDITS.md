@@ -1104,7 +1104,7 @@ phone.glb — 224 КБ (сжатая при отдаче — 101 КБ); мета
 /* экран: 440 × 942 pt, глубина общая с телефоном */
 .ar3d-scr {
   position: absolute; left: 0; top: 0; width: 440px; height: 941.7px; transform-origin: 0 0; transform-style: preserve-3d; text-align: left; color: #000;
-  font: 400 16px/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+  font: 400 16px/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
   --in: cubic-bezier(0.72, 0, 0, 1); --grey: #8a938f; --bezel: #1f2126;
   --lift: 0 48px 160px color-mix(in srgb, var(--ar-shadow) 17%, transparent);
   --cast: 0 42px 140px color-mix(in srgb, var(--ar-shadow) 22%, transparent);
@@ -1164,7 +1164,7 @@ phone.glb — 224 КБ (сжатая при отдаче — 101 КБ); мета
 .s3-first { left: 16px; top: 256px; transform-origin: 50% 0; }
 .s3-second { left: 224px; top: 256px; }
 .s3-shot { position: relative; display: block; width: 200px; height: 446px; border-radius: 26px; overflow: hidden; background: var(--color-violet-500); color: #fff; }
-.s3-shot > b { position: absolute; left: 0; right: 0; top: 24px; text-align: center; font: 800 24px/26px var(--font-ar-display), sans-serif; letter-spacing: -.5px; }
+.s3-shot > b { position: absolute; left: 0; right: 0; top: 24px; text-align: center; font: 600 24px/26px var(--font-ar-display), sans-serif; letter-spacing: -.5px; }
 .s3-shot-1 { background: linear-gradient(180deg, var(--color-violet-100), #cbb2f3); color: var(--color-navy-500); }   /* #cbb2f3 — второй тон иконки */
 .s3-shot-2 { background: #fff; color: var(--color-navy-500); box-shadow: 0 10px 34px color-mix(in srgb, var(--ar-shadow) 8%, transparent); }
 .s3-mini { position: absolute; left: 15px; right: 15px; top: 104px; height: 372px; padding: 38px 7px 0; border-radius: 32px; border: 5px solid var(--bezel); background: #fff; color: var(--color-navy-500); display: flex; flex-direction: column; align-items: stretch; gap: 8px; box-shadow: 0 30px 100px color-mix(in srgb, var(--ar-shadow) 17%, transparent); }
@@ -1203,7 +1203,7 @@ phone.glb — 224 КБ (сжатая при отдаче — 101 КБ); мета
 /* экран 2: рейтинг и лента отзывов */
 .s3-rate { left: 14px; top: 118px; width: 412px; height: 116px; padding: 10px 18px; border-radius: 24px; background: #fff; display: flex; gap: 20px; justify-content: space-between; box-shadow: 0 10px 34px color-mix(in srgb, var(--ar-shadow) 8%, transparent); }
 .s3-avg { position: relative; flex: 1; }
-.s3-avg > b { display: block; font: 700 62px/58px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, sans-serif; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.s3-avg > b { display: block; font: 700 62px/58px -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif; letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .s3-avg > div { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 15px; }
 .s3-count { color: var(--grey); font-weight: 600; font-size: 14px; white-space: nowrap; }
 .s3-up { position: absolute; left: 104px; top: 34px; display: flex; align-items: center; gap: 2px; font-weight: 600; font-size: 14px; line-height: 18px; color: var(--color-violet-500); white-space: nowrap; transition: opacity .5s linear; }
@@ -1250,21 +1250,19 @@ phone.glb — 224 КБ (сжатая при отдаче — 101 КБ); мета
 @media (prefers-reduced-motion: reduce) { .ar3d-view, .ar3d-view * { transition: none !important; animation: none !important; } }
 ```
 
-## E17 · Заголовки — Helvetica Neue Bold вместо Bricolage Grotesque
+## E17 · Заголовки — Figtree SemiBold вместо Bricolage Grotesque
 
-Владелец 22.12: «а шрифт давай заменим на такой» — скриншот первого экрана gemiad.com («Monetize every user. Even the ones  
-who never pay.»). Шрифт на скриншоте определён по форме букв: Helvetica Neue Bold, совпадение 16 букв из 16 на 94–97 %  
-(Arial и обычная Helvetica — около 90 %). Сам gemiad.com сегодня отдаёт другой шрифт, Manrope: ориентир — скриншот.  
+Владелец 30.12: «вижу все заголовки, замени всё везде на Figtree и удали этот шрифт», следом про начертание: «не такой делать  
+жирный заголовок».  
 Где: главная, всё, что было набрано Bricolage Grotesque:  
 • первый экран — «Stop losing installs»;  
-• заголовки разделов, карточек и шагов; цитаты и имена в отзывах; «4 out of 5 users…»;  
-• крупные числа: «3.0 → 4.2», «3.7 → 4.2», «0.0 → 4.6», «01–05»; рейтинг и скриншоты в телефонах первого экрана (E16).  
-Было: Bricolage Grotesque 700 и 800. Стало: Helvetica Neue Bold, 700 — у этого шрифта нет 800.  
-Кегль, интерлиньяж и трекинг прежние: на скриншоте трекинг −0.034 em, у заголовков сайта уже −0.035 em.  
-Основной текст, кнопки и меню остаются на Figtree.  
-Важно для сборки: Helvetica Neue стоит в системе на Mac и iPhone. На Windows и Android её нет — там встанет Arial или Roboto.  
-Чтобы шрифт был одинаковым у всех, нужна веб-лицензия на Helvetica Neue (Monotype); файл со своего Mac на сайт класть нельзя.  
-В исходнике: переменная --font-ar-display и вес 700 в стилях заголовков.
+• заголовки разделов, карточек, шагов и формы заявки; «4 out of 5 users…»;  
+• крупные числа: рейтинги и дни в Results, 4.5 и 3.2 в Impact, номера в звёздах Why us; подписи на скриншотах в телефонах первого экрана (E16).  
+Было: Bricolage Grotesque 800. Стало: Figtree 600 — тот же шрифт и вес, что у кнопок, меню и заголовков юридических страниц.  
+Шаги Process остаются 500, строка подвала — 400: их вес задан в E40 и E42.  
+Кегль, интерлиньяж и трекинг прежние. Буквы чуть уже, поэтому «Your app deserves 5 stars» на компьютере встаёт в одну строку.  
+Новых файлов нет: Figtree уже загружается на сайте, одним файлом на все начертания. У всех устройств заголовки одинаковые.  
+В исходнике: переменная --font-ar-display указывает на Figtree, вес 600 — в стилях заголовков; подключение Bricolage Grotesque можно убрать, если его не берут другие страницы.
 
 **Где встречается** (узлов в разметке, которую отдаёт сервер):
 
@@ -1272,12 +1270,14 @@ who never pay.»). Шрифт на скриншоте определён по ф
 |---|---|---|---|---|
 | `[class*="__variable_"]` | 13 | 1 | 1 | 1 |
 | `.ar3d-view` | 0 | 0 | 0 | 0 |
+| `:is(.ar-display, .ar-tile-title, .ar-quote, .ar-float-big, .ar-card-figure, .ar-rail-step-title, .ar-fan-headline, .ar-lead-rating, .ar-team-name, .ar-flow-title, .ar-flow-num)` | 49 | 0 | 0 | 0 |
 
 **Что поменять** (так правка сделана в копии; в исходнике — то же значение в стилях компонента, без `!important`):
 
 ```css
 [class*="__variable_"],
-.ar3d-view { --font-ar-display: "Helvetica Neue", Helvetica, Arial, sans-serif !important; }
+.ar3d-view { --font-ar-display: Figtree, "Figtree Fallback" !important; }
+:is(.ar-display, .ar-tile-title, .ar-quote, .ar-float-big, .ar-card-figure, .ar-rail-step-title, .ar-fan-headline, .ar-lead-rating, .ar-team-name, .ar-flow-title, .ar-flow-num) { font-weight: 600; }
 ```
 
 ## E18 · Меню на всю ширину контента
@@ -1763,7 +1763,7 @@ main .ar-fan-panel:has(.arQ) > .ar-fan { position: absolute; width: 1px; height:
 @supports (corner-shape: squircle) { .arQ__card { border-radius: 59px; corner-shape: squircle; } }
 .arQ__card p { margin: 0; }
 .arQ__card mark { background: none; color: var(--color-violet-500); }
-.arQ__big { display: block; margin: 4px 0 6px; font: 700 34px/38px "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -0.03em; color: var(--color-violet-500); }
+.arQ__big { display: block; margin: 4px 0 6px; font-size: 34px; line-height: 38px; font-weight: 600; letter-spacing: -0.03em; color: var(--color-violet-500); }
 .arQ__soft, .arQ__foot { color: color-mix(in srgb, var(--color-navy-500) 60%, transparent); }
 .arQ__foot { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; line-height: 20px; white-space: nowrap; }
 .arQ__sum { display: none; }
@@ -2178,7 +2178,7 @@ body footer.arV > .mx-auto { display: none; }
 .arV__mark { grid-area: 1 / 1; align-self: end; justify-self: start; display: block; width: 84px; height: auto; margin-bottom: 7px; fill: #9865E8; }
 .arV__go {
   position: relative; display: block; width: fit-content; max-width: 9.2em; padding: 0 0 26px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: clamp(44px, 5vw, 72px); font-weight: 400; line-height: 1.04; letter-spacing: -.03em;
+  font-family: inherit; font-size: clamp(44px, 5vw, 72px); font-weight: 400; line-height: 1.04; letter-spacing: -.03em;
 }
 .arV__go::before, .arV__go::after { pointer-events: none; }
 .arV__go::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100vw; height: 1px; background: var(--line); }
@@ -2361,15 +2361,15 @@ main .ar-stack-grid.arR > .ar-stack-head { position: static; }
 .arR__sky { position: absolute; left: 66%; top: 56%; width: max(250cqh, 118cqw); aspect-ratio: 1; height: auto; transform: translate(-50%, -50%); overflow: visible; }
 .arR__hi { stop-color: var(--sky); stop-opacity: var(--hi); } .arR__lo { stop-color: var(--sky); stop-opacity: .02; }
 .arR__who { position: absolute; left: var(--pad); top: 38px; display: grid; gap: 8px; }
-.arR__who b { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: clamp(32px, 3.9cqw, 48px); line-height: 1.08; font-weight: 700; letter-spacing: -.025em; }
+.arR__who b { font-size: clamp(32px, 3.9cqw, 48px); line-height: 1.08; font-weight: 600; letter-spacing: -.025em; }
 .arR__who small { font-size: 15px; line-height: 20px; }
-.arR__num { position: absolute; left: var(--pad); bottom: calc(45px - .1 * var(--n)); display: flex; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; font-size: var(--n); line-height: 1; height: .92em; align-items: center; overflow: hidden; transform-origin: 0 89%;
+.arR__num { position: absolute; left: calc(var(--pad) - .055 * var(--n)); padding-inline: .02em; bottom: calc(45px - .13 * var(--n)); display: flex; font-weight: 600; font-size: var(--n); line-height: 1; height: .92em; align-items: center; overflow: hidden; transform-origin: 0 86%;
   -webkit-mask: linear-gradient(transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(transparent, #000 8%, #000 92%, transparent); }
 .arR__num > b { font: inherit; }
-.arR__num > .arR__dot { width: .24em; text-align: center; }
-.arR__reel { display: block; width: .535em; height: 1em; }
+.arR__num > .arR__dot { width: .22em; text-align: center; }
+.arR__reel { display: block; width: .585em; height: 1em; }
 .arR__reel > span { display: block; height: 1em; text-align: center; margin-inline: -.03em; }
-.arR__side { position: absolute; left: calc(var(--pad) + 1.31 * var(--n) + 24px); bottom: 34px; display: grid; gap: 18px; }
+.arR__side { position: absolute; left: calc(var(--pad) + 1.36 * var(--n) + 24px); bottom: 34px; display: grid; gap: 18px; }
 .arR__stars { display: flex; gap: 3px; }
 .arR__stars svg { width: 22px; height: 22px; overflow: visible; }
 .arR__now { stop-color: var(--now); } .arR__no { stop-color: var(--no); }
@@ -2378,7 +2378,7 @@ main .ar-stack-grid.arR > .ar-stack-head { position: static; }
 .arR__facts b { font-size: 18px; line-height: 24px; font-weight: 600; }
 .arR__term { position: absolute; right: var(--pad); bottom: 29px; display: grid; justify-items: end; gap: 4px; }
 .arR__count { font-size: 18px; line-height: 1; font-weight: 600; }
-.arR__count b { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; font-size: clamp(48px, 16cqh, 88px); letter-spacing: -.03em; margin-right: 6px; }
+.arR__count b { font-weight: 600; font-size: clamp(48px, 16cqh, 88px); letter-spacing: -.03em; margin-right: 6px; }
 .arR__say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @supports (corner-shape: squircle) { .arR__card { border-radius: 73px; corner-shape: squircle; } }
 @media (max-width: 767px) {
@@ -2388,7 +2388,7 @@ main .ar-stack-grid.arR > .ar-stack-head { position: static; }
   .arR__sky { left: 62%; top: 46%; width: 190cqh; }
   .arR__who { top: 24px; gap: 4px; } .arR__who b { font-size: clamp(22px, 7.8cqw, 32px); } .arR__who small { font-size: 13px; line-height: 16px; }
   @supports (corner-shape: squircle) { .arR__card { border-radius: 59px; } }
-  .arR__num { bottom: calc(25px - .1 * var(--n)); }
+  .arR__num { bottom: calc(25px - .13 * var(--n)); }
   .arR__side { left: var(--pad); bottom: calc(24px + .73 * var(--n) + clamp(12px, 4cqh, 24px)); gap: clamp(8px, 2.6cqh, 16px); }
   .arR__stars svg { width: 18px; height: 18px; }
   .arR__facts { gap: 20px; } .arR__facts b { font-size: 16px; line-height: 20px; }
@@ -2470,7 +2470,7 @@ main .ar-frame { background: var(--color-white-000); box-shadow: 0 48px 160px co
 .arW__s { position: relative; display: block; width: 84px; margin: -4px 0 0 -2px; }   /* белая звезда вырезана в плашке, внутри номер пункта */
 .arW__s svg { display: block; width: 100%; height: auto; overflow: visible; }
 .arW__s path { fill: var(--color-white-000); }
-.arW__s text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; font-size: 25px; letter-spacing: 0; fill: var(--color-navy-500); }
+.arW__s text { font-weight: 600; font-size: 25px; letter-spacing: 0; fill: var(--color-navy-500); }
 .arW__b { display: block; fill: none; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 .arW__b { position: absolute; left: 30%; bottom: -68px; width: 340px; height: 340px; stroke: var(--color-white-000); }   /* та же иконка в фоне; уходит за правый и нижний край мимо углов, чтобы белая линия не выедала форму плашки */
 .arW li:nth-child(3) .arW__b { bottom: -22px; }   /* наушник целиком над нижним краем */
@@ -2496,7 +2496,7 @@ main .arW .ar-tile-body { position: relative; margin: 10px 0 0; font-size: 14px;
 • линия — светло-лиловая: фиолетовый 12 % по тону карточки. Тот же тон у пустых звёзд и у дорожек под полосками, серого не осталось;  
 • звёзды той же формы, но с мягкими лучами, как в Results: обводка в цвет заливки, размер прежний, 16 px;  
 • GET — белая плашка, текст прежний;  
-• 4.5 и 3.2 — Helvetica Neue Bold, как крупные рейтинги в Results.  
+• 4.5 и 3.2 — Figtree SemiBold, как крупные рейтинги в Results.  
 • те же мягкие звёзды 16 px — на картинках раздела Process (на вопрос «скруглить так же?» владелец ответил «Скруглить»).  
 В исходнике: у блока сравнения заменить --border и color-mix(--fg 6 %, 10 %) на этот тон; звезде дать stroke currentColor 3 и scale .92.
 
@@ -2523,7 +2523,7 @@ main .ar-frame-in .bg-bg-card span.h-1\.5 { background: var(--pale) !important; 
 main :is(.ar-frame-in .bg-bg-card, .ar-rail-card) .lucide-star[stroke-width="0"] { stroke-width: 3; }
 main :is(.ar-frame-in .bg-bg-card, .ar-rail-card) .lucide-star[stroke-width="0"] path { transform: scale(.92); transform-origin: 12px 12px; }
 main :is(.ar-frame-in .bg-bg-card, .ar-rail-card) .lucide-star[stroke-width="0"][style*="transparent"] { fill: var(--pale) !important; color: var(--pale) !important; }
-main .ar-frame-in .bg-bg-card .items-end > span:first-child { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; }
+main .ar-frame-in .bg-bg-card .items-end > span:first-child { font-weight: 600; }
 ```
 
 ## E48 · Process: панель примера без светлой подложки; на светлом фоне — тень, как у панели Impact
@@ -2559,7 +2559,7 @@ main .ar-rail-card .ar-rail-card-in { background: var(--color-white-000); paddin
 
 ## Перед продом
 
-- **Шрифт заголовков (E17).** Helvetica Neue берётся с компьютера посетителя, файла шрифта в копии нет. Чтобы заголовки были одинаковыми у всех, нужна веб-лицензия; без неё на Windows и Android их нарисует Arial или шрифт системы.
+- **Шрифт заголовков (E17).** Figtree, он уже есть на сайте: докупать и добавлять нечего. Подключение Bricolage Grotesque после E17 можно убрать, если его не берут другие страницы.
 - **Team (E43).** Портреты временные: владелец заменит их, имена файлов и пропорция 3 : 4 останутся. Под ролики место готово — список `CLIPS` в начале `edits/E43-team-portraits.js`, без роликов под курсором работает «дыхание» фото. Абзац о команде — черновой текст, ждёт согласования.
 - **3D-телефоны (E16).** Нужен three.js 0.186 из npm. В архиве его нет, в копии он лежит в `site/edits/phone3d/vendor/`. Без WebGL остаётся прежний плоский телефон.
 - **Проверено** в Chrome, Firefox и на движке Safari на Mac, размер телефона — в Chrome. На настоящем iPhone и Android не проверяли.
