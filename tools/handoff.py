@@ -68,7 +68,7 @@ FILES = [
     ("E22", "edits/E22-hero-split.js", "метка data-ar-hero на <html>: телефоны целиком, справа от текста"),
     ("E35", "edits/icons/veil.svg", "иконка Veil в примере вместо пустого квадрата"),
     ("E35", "edits/icons/tunnel.svg", "иконка Tunnel в примере вместо пустого квадрата"),
-    ("E22", "edits/phone3d/floor.js", "тень телефонов на полу: шейдер, направление света, наклон пола"),
+    ("E16", "edits/phone3d/floor.js", "тень телефонов на полу; нужна только раскладке «текст слева», но scene.js её подключает"),
     ("E24", "edits/E24-phones-pose.js", "метка data-ar-phones на <html>: какая из двух поз телефонов показана"),
     ("E25", "edits/E25-section-names-menu.js", "новые подписи разделов, якоря, меню шапки, подсветка текущего раздела"),
     ("E26", "edits/icons/case-ads.svg", "иконка карточки You are buying ads"),
@@ -100,16 +100,16 @@ FILES = [
 # варианты одного места — из tools/edits.py: в пакет идёт только тот, что стоит в копии по умолчанию
 VARIANTS = ast.literal_eval(re.search(r"^VARIANTS = (\[.*?^\])", open(os.path.join(HERE, "edits.py"), encoding="utf-8").read(), re.S | re.M).group(1))
 # файлы, которые с выбранным вариантом не нужны
-SKIP = {"E28": ["edits/E19-hero-waves.js"],
-        "E31": ["edits/icons/case-ads.svg", "edits/icons/case-rating.svg", "edits/icons/case-launch.svg"]}
+SKIP = {"E31": ["edits/icons/case-ads.svg", "edits/icons/case-rating.svg", "edits/icons/case-launch.svg"]}
 # что меняет выбранный вариант в соседних правках: (выбран, правка) → строка в пакете
 PICKED = {
-    ("E28", "E19"): "Фон — вспышка (E28), поэтому отсюда нужно только одно: убрать .ar-puddle и .ar-floor-fade. Волны, холст и градиент не делать.",
-    ("E28", "E22"): "Фон — вспышка (E28): ровный --color-violet-100 и размытую нижнюю границу отсюда не брать, фон белый.",
-    ("E28", "E23"): "Фон — вспышка (E28): кольцо у флагов белое, а не --color-violet-100.",
     ("E31", "E26"): "Иконки — «Плитки» (E31): отсюда нужны сетка карточки, место иконки и заголовки в две строки. Маску, цвет #9865E8 и файлы case-*.svg не брать.",
-    ("E24", "E16"): "Поза телефонов — из E24, в исходнике она одна, переключать нечего.",
+    ("E16", "E16"): "Телефоны стоят параллельно, текст под ними по центру. В scene.js остались ещё одна поза (POSE, isRef) и раскладка «текст слева» с тенью на полу (isSplit, floor.js) — это невыбранные варианты, их можно убрать.",
 }
+
+
+# что стоит по умолчанию там, где вариант — сама основа
+WHAT = {"hero-bg": "волны из логотипа, по их контуру пролетают светлые полоски", "phones": "стоят параллельно", "hero-layout": "телефоны сверху, заголовок и текст под ними по центру"}
 
 
 def main():
@@ -120,7 +120,7 @@ def main():
     a = ap.parse_args()
     off = {x.strip() for x in a.off.split(",") if x.strip()}
     pack = a.status != "черновик"
-    picks = {g["default"] for g in VARIANTS} if pack else set()
+    picks = {g["default"] or g.get("base") for g in VARIANTS} if pack else set()
     if pack:
         off |= {i for g in VARIANTS for i, _ in g["items"] if i and i != g["default"]}
     skip = {p for i in picks for p in SKIP.get(i, [])}
@@ -188,7 +188,7 @@ def main():
         f"Кривые анимаций — пара владельца: появление `cubic-bezier(0.72, 0, 0, 1)`, уход `cubic-bezier(1, 0, 0.28, 1)`; "
         f"в проекте — две переменные, а не числа в каждом правиле.\n\n"
         + (("**Варианты.** У пяти мест в копии есть варианты; в исходник идёт тот, что стоит по умолчанию, остальных в этом файле нет:\n\n"
-            + "".join("- {} — «{}» ({})\n".format(g["name"], dict(g["items"])[g["default"]], g["default"]) for g in VARIANTS) + "\n") if pack else "")
+            + "".join("- {} — {} ({})\n".format(g["name"], WHAT.get(g["key"]) or "«" + dict(g["items"])[g["default"]] + "»", g["default"] or g["base"]) for g in VARIANTS) + "\n") if pack else "")
         + ((f"**Файлы из копии** — правкам ниже нужно не только CSS (пути от `apprating-copy/site/`, они же в архиве):\n\n"
             + "".join(f"- {e} · `{p}` — {d}\n" for e, p, d in files) + "\n")
            if files else ""))
